@@ -929,7 +929,7 @@
     $("cetliGomb").addEventListener("click", () => {
         const i = maiCetliIndex();
         const lista = B.cetlik || [];
-        const sajat = egyszeriUnnep(maNap()) || sajatUnnep(maNap());
+        const sajat = egyszeriUnnep(maNap()) || sajatUnnep(maNap()) || evesUnnep(maNap());
         $("cetliSzoveg").textContent = sajat ? sajat.cetli : (i >= 0 ? nevvel(lista[i]) : "Ma nincs cetli... de attól még szeretlek! ❤️");
         $("cetliSzam").textContent = i >= 0 ? `#${i + 1}` : "";
         const mar = A.cetliNyitva === datumKulcs();
@@ -986,6 +986,11 @@
         const e = (B.egyszeri || []).find((x) => x.datum === kulcs);
         return e ? { szoveg: nevvel(e.szoveg), cetli: nevvel(e.cetli) } : null;
     }
+    // Évente ismétlődő ünnepek (beallitasok.js "unnepek"): karácsony, újév
+    function evesUnnep(ma) {
+        const e = (B.unnepek || []).find((x) => x.napok.includes(hhnn(ma)));
+        return e ? { szoveg: nevvel(e.szoveg), cetli: nevvel(e.cetli) } : null;
+    }
     // Anna saját napjai (beallitasok.js): szülinap, névnap
     function sajatUnnep(ma) {
         const nev = B.nev || "";
@@ -1025,8 +1030,9 @@
             szoveg = szoveg ? `${sajat.szoveg} ${szoveg}` : sajat.szoveg;
             nagy = true;
         }
-        if (!szoveg && ma.getMonth() === 11 && ma.getDate() >= 24 && ma.getDate() <= 26) {
-            szoveg = "Boldog karácsonyt! 🎄❤️"; nagy = true;
+        const eves = evesUnnep(ma);
+        if (!szoveg && eves) {
+            szoveg = eves.szoveg; nagy = true;
         }
         if (URLP.get("evfordulo") === "1" && !szoveg) { szoveg = "Boldog 1. évfordulót! 🎉💖"; nagy = true; }
 
