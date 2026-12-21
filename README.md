@@ -17,6 +17,13 @@ Egy kis kék cica a telefon kezdőképernyőjén, aki szeretetre vágyik.
 - 🌙 **Napszakok:** reggel köszön, este csillagok jönnek elő, éjjel a cica alszik (Zzz).
 - 🎄 **Karácsonyi mód** decemberben: hóesés és mikulássapka.
 - 🖼️ **Saját matricák:** fotóból vagy kimásolt Apple-matricából. Ha a kép háttere egyszínű, azt is kivágja.
+- 🎮 **Cicagondozó játék** (a fenti 🎮 gomb nyitja, a főoldal közben változatlan):
+  - 4 szükséglet (🍗 jóllakottság, 🧼 tisztaság, 🎈 jókedv, ⚡ energia), ezek bezárt appnál is fogynak. A cica nem betegszik meg és nem hal meg.
+  - 5 szoba: nappali, konyha (húzós etetés), fürdő (szappan, zuhany), játékok, háló (alvás).
+  - 4 minijáték: Haleső, Felhőugró, Memória, Kapd el! Ezekkel érmét és tapasztalatot lehet gyűjteni.
+  - Bolt és öltözködés: kaják, sapkák, szemüvegek, nyakba valók, bundaszínek, tapéták. Szintlépéssel újak nyílnak meg.
+  - Napi ajándék és naponta 3 feladat.
+  - Az itteni etetés, játék és simogatás a főoldali szíveket is tölti.
 - 📴 Internet nélkül is működik.
 
 ## Képek
@@ -33,6 +40,7 @@ Mindent a **`beallitasok.js`** fájlban találsz:
 - `cetlik`: a napi reggeli üzenetek listája. Írd át őket a saját szavaidra!
 - `nev`, `szuletesnap`, `nevnap`: a szülinapi és névnapi köszöntés neve és napja (`"HH-NN"`, évente ismétlődik).
 - `igenyekOraban`: hány óra után ürül ki az éhség, szeretet és játék szív. `alvas`: hány óra ébrenlét után alszik el a cica (`ebrenOra`), és meddig (`alvasOra`).
+- `jatek`: a cicagondozó csíkjainak fogyása óránként (%), az alvás töltése és a kezdő érme. Az árak és a kínálat a `jatek.js` elején vannak.
 - `egyszeri`: egyszeri üzenetek konkrét napokra (`datum: "ÉÉÉÉ-HH-NN"`, `szoveg`, `cetli`). A `{nev}` helyére véletlenszerűen egy becenév kerül.
 
 ## Telepítés iPhone-ra
@@ -47,6 +55,7 @@ Az URL végére írva kipróbálhatod a különböző módokat:
 - `?napszak=reggel` (vagy `nappal`, `este`, `ejjel`)
 - `?karacsony=1`
 - `?evfordulo=1`
+- `?jatek=1` (egyből a cicagondozót nyitja)
 - `?ma=2026-11-27` (egy adott nap ünnepeinek és üzeneteinek kipróbálása, pl. `?ma=2027-06-24` a szülinaphoz)
 
 Ha új verziót töltesz fel, a `sw.js` fájlban emeld meg a `VERZIO` számot, hogy a telefon biztosan frissüljön.

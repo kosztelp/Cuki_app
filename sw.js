@@ -1,8 +1,8 @@
 // Offline mód: a Kék Cica internet nélkül is működik.
 // Ha új verziót töltesz fel, emeld meg a VERZIO számot.
-const VERZIO = "kekcica-v17";
+const VERZIO = "kekcica-v18";
 const FAJLOK = [
-    "./", "index.html", "style.css", "app.js", "beallitasok.js", "manifest.json",
+    "./", "index.html", "style.css", "jatek.css", "app.js", "rajzolt_cica.js", "minijatekok.js", "jatek.js", "beallitasok.js", "manifest.json",
     "apple-touch-icon.png", "ikon-192.png", "ikon-512.png",
     "boldog_oleles1.png", "boldog_oleles2.png", "boldog_puszi.png", "boldog_sziv_mogott.png",
     "boldog_sziv_olel.png", "boldog_sziv_tart.png", "boldog_virag.png", "boldog_virag_par.png",

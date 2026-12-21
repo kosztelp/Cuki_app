@@ -1,0 +1,177 @@
+/* Cicagondozó játék – vastag fekete kontúr és sima színek, mint a cica rajzain */
+.jt {
+    --tinta: #1c1a1e; --papir: #fffaf0; --kek: #b4d6fb; --rozsa: #ff5c8a; --sarga: #ffd166; --zold: #7ad7a8;
+    position: fixed; inset: 0; z-index: 40;
+    max-width: 520px; margin: 0 auto;
+    display: flex; flex-direction: column;
+    background: var(--kek); color: var(--tinta);
+    padding-top: env(safe-area-inset-top);
+    overflow: hidden; touch-action: manipulation;
+    animation: elotunik .2s ease;
+}
+.jt[hidden], .jt [hidden] { display: none !important; }
+.jt button { color: var(--tinta); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.jt button:focus-visible { outline: 3px solid var(--rozsa); outline-offset: 2px; }
+.jatekban #widget, .jatekban .hatter-reteg { visibility: hidden; }
+
+.jatek-nyito { background: #e5defd; }
+
+.jt-fej { display: flex; align-items: center; gap: 8px; padding: 10px 12px 8px; }
+.jt-kerek, .jt-erme { border: 3px solid var(--tinta); background: var(--papir); height: 40px; border-radius: 20px; font-weight: 800; flex-shrink: 0; }
+.jt-kerek { width: 40px; font-size: 17px; line-height: 1; padding: 0; }
+.jt-kerek[data-ki], .jt-kerek[data-mki] { font-size: 26px; padding-bottom: 4px; }
+.jt-erme { padding: 0 12px; font-size: 16px; background: var(--sarga) !important; font-variant-numeric: tabular-nums; }
+.jt-szint { flex: 1; min-width: 0; }
+.jt-szint b { font-size: 14px; display: block; line-height: 1.2; }
+.jt-xp { display: block; height: 11px; border: 3px solid var(--tinta); border-radius: 8px; background: var(--papir); overflow: hidden; margin-top: 3px; }
+.jt-xp i { display: block; height: 100%; background: var(--rozsa); transition: width .4s; }
+
+/* A négy szükséglet: alulról telő kerek jelvények */
+.jt-csikok { display: flex; justify-content: space-around; padding: 0 12px 10px; }
+.jt-csik { position: relative; width: 50px; height: 50px; }
+.jt-csik div { position: absolute; inset: 0; border: 3px solid var(--tinta); border-radius: 50%; background: var(--papir); overflow: hidden; }
+.jt-csik i { position: absolute; left: 0; right: 0; bottom: 0; background: var(--zold); transition: height .5s; }
+.jt-csik.kozep i { background: var(--sarga); }
+.jt-csik.keves i { background: #ff7b7b; }
+.jt-csik span { position: absolute; inset: 0; z-index: 1; display: grid; place-items: center; font-size: 23px; }
+.jt-csik.keves { animation: jt-int 1.2s ease-in-out infinite; }
+@keyframes jt-int { 50% { transform: scale(1.12); } }
+
+/* ---------- Szoba ---------- */
+.jt-szoba { position: relative; flex: 1; min-height: 0; overflow: hidden; border-block: 3px solid var(--tinta); }
+.jt-hatter, .jt-hatter svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.jt-hatter text { font-family: var(--font); }
+.jt-cica { position: absolute; left: 50%; bottom: 7%; width: min(58%, 250px, 36dvh); transform: translateX(-50%); touch-action: none; cursor: grab; transition: bottom .3s; }
+[data-szoba="furdo"] .jt-cica { bottom: 15%; }
+[data-szoba="halo"] .jt-cica { bottom: 16%; }
+.jt-ugro { position: relative; }
+.jt-rajz svg { display: block; width: 100%; height: auto; overflow: visible; animation: jt-leveg 3s ease-in-out infinite; transform-origin: 50% 97%; }
+.jt-cica.alszik .jt-rajz svg { animation-duration: 4.6s; }
+.rc-farok { transform-origin: 405px 400px; animation: jt-farok 1.9s ease-in-out infinite; }
+.rc-szem { transform-origin: 226px 160px; transform: translate(var(--nx, 0), var(--ny, 0)); animation: jt-pislog 4.2s infinite; }
+@keyframes jt-leveg { 50% { transform: scale(1.015, .98); } }
+@keyframes jt-farok { 0%, 100% { transform: rotate(-7deg); } 50% { transform: rotate(9deg); } }
+@keyframes jt-pislog { 0%, 94%, 100% { scale: 1 1; } 97% { scale: 1 .1; } }
+.jt-cica.alszik .rc-szem, .jt-cica.alszik .rc-farok { animation: none; }
+.jt-ugro.ugrik { animation: jt-ugrik .45s cubic-bezier(.3, 1.4, .5, 1); transform-origin: 50% 100%; }
+@keyframes jt-ugrik { 0% { transform: scale(1.08, .9); } 45% { transform: translateY(-24px) scale(.96, 1.06); } 100% { transform: none; } }
+
+.jt-habok { position: absolute; inset: 0; pointer-events: none; }
+.jt-habok i { position: absolute; border-radius: 50%; background: rgba(255, 255, 255, .93); border: 3px solid var(--tinta); transform: translate(-50%, -50%); }
+.jt-elo { position: absolute; left: 50%; bottom: 0; width: min(100%, 440px); transform: translateX(-50%); pointer-events: none; }
+.jt-elo svg { display: block; width: 100%; }
+[data-szoba="furdo"] .jt-elo { bottom: 1%; }
+.jt-sotet { position: absolute; inset: 0; background: #171a3d; opacity: 0; transition: opacity .8s; pointer-events: none; }
+.jt-szoba.sotet .jt-sotet { opacity: .55; }
+
+.jt-buborek { position: absolute; top: 12px; left: 50%; width: max-content; max-width: 84%; transform: translate(-50%, -8px) scale(.94); opacity: 0; background: var(--papir); border: 3px solid var(--tinta); border-radius: 18px; padding: 8px 14px; font-weight: 700; font-size: 15px; line-height: 1.3; text-align: center; transition: .18s; pointer-events: none; }
+.jt-buborek.van { opacity: 1; transform: translate(-50%, 0); }
+
+.jt-effekt { position: absolute; inset: 0; pointer-events: none; }
+.jt-effekt span { position: absolute; font-size: 22px; animation: jt-szall 1.05s ease-out forwards; }
+@keyframes jt-szall { from { opacity: 1; transform: translate(-50%, -50%) scale(.7); } to { opacity: 0; transform: translate(calc(-50% + var(--x)), -90px) scale(1.2); } }
+.jt-szellem { position: fixed; left: 0; top: 0; z-index: 5; pointer-events: none; font-size: 50px; line-height: 1; margin: -44px 0 0 -25px; }
+
+/* ---------- Tálca ---------- */
+.jt-talca { background: var(--papir); height: 124px; display: flex; flex-direction: column; justify-content: center; gap: 8px; flex-shrink: 0; }
+.jt-tipp { margin: 0; text-align: center; font-size: 13px; font-weight: 600; color: #5c5563; padding: 0 14px; }
+.jt-gombsor { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; padding: 0 12px; }
+.jt-gombsor button { position: relative; border: 3px solid var(--tinta); border-radius: 18px; background: #fff; padding: 9px 0 8px; font-size: 12px; font-weight: 700; }
+.jt-gombsor button:nth-child(1) { background: #ffd9e6; } .jt-gombsor button:nth-child(2) { background: #d8f3e3; }
+.jt-gombsor button:nth-child(3) { background: #e5defd; } .jt-gombsor button:nth-child(4) { background: #ffeaba; }
+.jt-gombsor span { display: block; font-size: 30px; line-height: 1.25; }
+.jt-gombsor .jelez::after { content: ""; position: absolute; top: -6px; right: -4px; width: 16px; height: 16px; border-radius: 50%; border: 3px solid var(--tinta); background: var(--rozsa); }
+.jt button:active:not(:disabled) { transform: translateY(2px); }
+
+.jt-kajak { display: flex; gap: 10px; overflow-x: auto; padding: 6px 12px 4px; scrollbar-width: none; }
+.jt-kajak::-webkit-scrollbar { display: none; }
+.jt-kajak.kozepen { justify-content: center; gap: 26px; }
+.jt-kajak button { position: relative; flex: 0 0 66px; height: 66px; border: 3px solid var(--tinta); border-radius: 20px; background: #fff; font-size: 11px; font-weight: 700; padding: 0; touch-action: pan-x; }
+.jt-kajak.kozepen button { flex-basis: 76px; touch-action: none; background: #d9f3fb; }
+.jt-kajak span { display: block; font-size: 36px; line-height: 1.2; pointer-events: none; }
+.jt-kajak .jt-bolt { background: #ffeaba; } .jt-kajak .jt-bolt span { font-size: 27px; }
+.jt-kajak b { position: absolute; right: -6px; top: -6px; min-width: 24px; height: 24px; line-height: 18px; border: 3px solid var(--tinta); border-radius: 12px; background: var(--sarga); font-size: 12px; padding: 0 3px; }
+.jt-kajak .huzva span { opacity: .25; }
+
+.jt-jatekok { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; padding: 0 12px; }
+.jt-jatekok button { background: var(--sz); border: 3px solid var(--tinta); border-radius: 18px; padding: 8px 0; min-width: 0; }
+.jt-jatekok span { font-size: 28px; line-height: 1.2; display: block; }
+.jt-jatekok b { display: block; font-size: 12px; } .jt-jatekok small { font-size: 11px; font-weight: 600; }
+.jt-lampa, .jt-fogomb { border: 3px solid var(--tinta); border-radius: 20px; background: var(--rozsa); color: #fff; font-weight: 800; font-size: 17px; padding: 13px 24px; }
+.jt-fogomb { background: var(--sarga); width: 100%; }
+.jt-fogomb.masod { background: #fff; margin-top: 8px; }
+.jt-fogomb:disabled { opacity: .6; }
+.jt-lampa { align-self: center; background: #c9d0ff; }
+
+.jt-nav { display: grid; grid-template-columns: repeat(5, 1fr); background: var(--papir); border-top: 3px solid var(--tinta); padding-bottom: env(safe-area-inset-bottom); flex-shrink: 0; }
+.jt-nav button { border: 0; background: none; padding: 6px 0 8px; font-size: 11px; font-weight: 700; }
+.jt-nav span { display: block; font-size: 23px; line-height: 1.3; }
+.jt-nav .aktiv { background: var(--kek); box-shadow: inset 0 4px 0 var(--tinta); }
+
+/* ---------- Panelek ---------- */
+.jt-panel { position: absolute; inset: 0; z-index: 3; background: rgba(28, 26, 30, .45); display: flex; align-items: flex-end; }
+.jt-lap { width: 100%; background: var(--papir); border-top: 3px solid var(--tinta); border-radius: 26px 26px 0 0; padding: 14px 14px max(16px, env(safe-area-inset-bottom)); max-height: 88%; display: flex; flex-direction: column; gap: 12px; animation: felcsuszik .25s ease-out; }
+.jt-panel.halk .jt-lap { animation: none; }
+.jt-lapfej { display: flex; justify-content: space-between; align-items: center; }
+.jt-lap h2, .mj-lap-kozep h2 { margin: 0; font-size: 20px; }
+/* boltban a cica látszik a lap fölött, így egyből látni, hogy áll rajta a ruha */
+.jt-panel.bolt { background: none; }
+.jt-panel.bolt .jt-lap { height: 50%; }
+.bolt-nyitva .jt-cica { bottom: 45% !important; width: min(46%, 200px, 25dvh); }
+.bolt-nyitva .jt-elo { opacity: 0; }
+.jt-fulek { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
+.jt-fulek button { border: 3px solid var(--tinta); border-radius: 14px; background: #fff; font-size: 20px; padding: 4px 0; }
+.jt-fulek .aktiv { background: var(--kek); }
+.jt-aruk { flex: 1; min-height: 0; overflow-y: auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; align-content: start; padding: 4px 4px 4px 0; }
+.jt-aruk button { position: relative; border: 3px solid var(--tinta); border-radius: 18px; background: #fff; padding: 8px 4px; min-width: 0; }
+.jt-arukep { display: grid; place-items: center; height: 50px; font-size: 36px; }
+.jt-arukep svg { height: 46px; width: 72px; }
+.jt-arukep u { width: 42px; height: 42px; border-radius: 50%; border: 3px solid var(--tinta); }
+.jt-aruk b { display: block; font-size: 12px; line-height: 1.2; } .jt-aruk em { font-style: normal; font-weight: 800; font-size: 13px; }
+.jt-aruk i { position: absolute; top: 4px; right: 6px; font-style: normal; font-weight: 800; font-size: 12px; background: var(--sarga); border-radius: 9px; padding: 1px 6px; }
+.jt-aruk .rajta { background: var(--kek); } .jt-aruk .draga em { color: #c0304f; }
+.jt-aruk .zart { background: #ece7e0; } .jt-aruk .zart .jt-arukep { opacity: .45; }
+
+.jt-naptar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.jt-naptar div { border: 3px solid var(--tinta); border-radius: 16px; text-align: center; padding: 6px 0; background: #fff; }
+.jt-naptar div:last-child { grid-column: span 2; background: #ffd9e6; }
+.jt-naptar span { display: block; font-size: 26px; } .jt-naptar small { font-weight: 700; font-size: 11px; }
+.jt-naptar .ma { background: var(--sarga) !important; } .jt-naptar .megvan { opacity: .4; }
+.jt-feladatok { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.jt-feladatok li { display: flex; align-items: center; gap: 10px; }
+.jt-feladatok li > span { font-size: 28px; } .jt-feladatok li > div { flex: 1; font-size: 15px; }
+.jt-feladatok button { min-width: 78px; border: 3px solid var(--tinta); border-radius: 14px; background: var(--sarga); font-weight: 800; font-size: 14px; padding: 9px 6px; }
+.jt-feladatok button:disabled { background: #fff; }
+.jt-sav { height: 12px; border: 3px solid var(--tinta); border-radius: 8px; overflow: hidden; background: #fff; margin-top: 4px; }
+.jt-sav i { display: block; height: 100%; background: var(--zold); }
+
+.jt-ertesit { position: absolute; z-index: 9; left: 50%; top: calc(env(safe-area-inset-top) + 12px); width: max-content; max-width: 90%; transform: translate(-50%, -160%); background: var(--tinta); color: #fff; font-weight: 700; font-size: 15px; border-radius: 16px; padding: 11px 18px; text-align: center; transition: transform .3s cubic-bezier(.3, 1.3, .5, 1); pointer-events: none; }
+.jt-ertesit.van { transform: translate(-50%, 0); }
+
+/* ---------- Minijátékok ---------- */
+.jt-mini { position: absolute; inset: 0; z-index: 4; background: var(--sz); display: flex; flex-direction: column; padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom); }
+.mj-fej { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-bottom: 3px solid var(--tinta); background: var(--papir); }
+.mj-fej b { flex: 1; font-size: 17px; }
+.mj-pont { font-size: 24px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.mj-ter { position: relative; flex: 1; min-height: 0; }
+.mj-vaszon { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; display: block; }
+.mj-lap-kozep { position: absolute; left: 50%; top: 54%; transform: translate(-50%, -50%); width: min(86%, 340px); background: var(--papir); border: 3px solid var(--tinta); border-radius: 26px; padding: 20px; text-align: center; }
+.mj-lap-kozep > span { font-size: 52px; line-height: 1.2; } .mj-lap-kozep p { margin: 8px 0 14px; line-height: 1.4; }
+.mj-cica { width: 130px; margin: 0 auto; } .mj-lap-kozep .mj-nyer { font-size: 26px; font-weight: 800; margin-top: 0; }
+.mj-memoria { height: 100%; display: grid; grid-template: repeat(4, minmax(0, 1fr)) / repeat(4, minmax(0, 1fr)); gap: 9px; padding: 14px; max-height: 560px; }
+.mj-lap { position: relative; border: 3px solid var(--tinta); border-radius: 18px; background: var(--rozsa); padding: 7px; min-width: 0; min-height: 0; transition: background .15s; }
+.mj-hat { font-size: 28px; }
+.mj-lap img { display: none; width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
+.mj-lap.nyitva { background: #fff; } .mj-lap.nyitva img { display: block; } .mj-lap.nyitva .mj-hat { display: none; }
+.mj-lap.par { background: #d8f3e3; }
+.mj-kapd { height: 100%; display: flex; flex-direction: column; justify-content: center; gap: 22px; padding: 18px; }
+.mj-ido { height: 20px; border: 3px solid var(--tinta); border-radius: 12px; background: var(--papir); overflow: hidden; }
+.mj-ido i { display: block; height: 100%; width: 100%; background: var(--rozsa); transition: width .3s linear; }
+.mj-lyukak { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.mj-lyuk { aspect-ratio: 1; border: 3px solid var(--tinta); border-radius: 50%; background: #a97c50; overflow: hidden; padding: 0; box-shadow: inset 0 10px 0 #7d5836; touch-action: none; }
+.mj-lyuk span { display: block; font-size: 54px; line-height: 1; transform: translateY(130%); transition: transform .13s; pointer-events: none; }
+.mj-lyuk.fent span { transform: none; } .mj-lyuk.jo { background: var(--zold); } .mj-lyuk.rossz { background: #ff7b7b; }
+
+@media (max-height: 620px) { .jt-csik { width: 42px; height: 42px; } .jt-talca { height: 112px; } }
+@media (prefers-reduced-motion: reduce) { .jt-rajz svg, .rc-farok, .rc-szem, .jt-csik.keves { animation: none; } }
+@media (max-width: 350px) { .jt-gombsor { gap: 6px; padding: 0 8px; } .jt-gombsor button { font-size: 10.5px; letter-spacing: -.02em; } }

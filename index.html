@@ -14,6 +14,7 @@
     <meta name="apple-mobile-web-app-title" content="Kék Cica">
 
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="jatek.css">
 </head>
 <body class="napszak-nappal">
 
@@ -24,6 +25,7 @@
     <main class="widget-container" id="widget">
         <div class="felso-sor">
             <button class="egyutt-pill" id="egyuttPill" type="button">💞 Mióta vagytok együtt?</button>
+            <button class="ikon-gomb jatek-nyito" id="jatekNezetGomb" type="button" aria-label="Cicagondozó játék">🎮</button>
             <button class="ikon-gomb cetli-gomb" id="cetliGomb" type="button" aria-label="Mai cetli">
                 💌<span class="piros-pont" id="cetliPont"></span>
             </button>
@@ -128,9 +130,15 @@
         </div>
     </div>
 
+    <!-- Cicagondozó játék (jatek.js tölti fel) -->
+    <div class="jt" id="jatekNezet" role="dialog" aria-label="Cicagondozó játék" hidden></div>
+
     <div class="konfetti-reteg" id="konfetti" aria-hidden="true"></div>
 
     <script src="beallitasok.js"></script>
     <script src="app.js"></script>
+    <script src="rajzolt_cica.js"></script>
+    <script src="minijatekok.js"></script>
+    <script src="jatek.js"></script>
 </body>
 </html>

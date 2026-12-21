@@ -66,6 +66,8 @@ body.napszak-ejjel .widget-container { box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4
 }
 
 .egyutt-pill {
+    margin-right: auto;
+    min-width: 0;
     border: none;
     background: #fff0f5;
     color: #c2416b;
