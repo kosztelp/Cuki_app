@@ -41,9 +41,9 @@
 .jt-szoba { position: relative; flex: 1; min-height: 0; overflow: hidden; border-block: 3px solid var(--tinta); }
 .jt-hatter, .jt-hatter svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .jt-hatter text { font-family: var(--font); }
-.jt-cica { position: absolute; left: 50%; bottom: 7%; width: min(58%, 250px, 36dvh); transform: translateX(-50%); touch-action: none; cursor: grab; transition: bottom .3s; }
-[data-szoba="furdo"] .jt-cica { bottom: 15%; }
-[data-szoba="halo"] .jt-cica { bottom: 16%; }
+.jt-cica { position: absolute; left: 50%; bottom: calc(var(--lab, 34) * var(--lepek, 1) * 1px); width: calc(226px * var(--lepek, 1)); transform: translateX(-50%); transform-origin: 50% 97%; touch-action: none; cursor: grab; }
+.jt-arnyek { position: absolute; left: 6%; width: 84%; bottom: -3%; height: 12%; border-radius: 50%; background: radial-gradient(closest-side, rgba(30, 18, 20, .55), rgba(30, 18, 20, 0)); }
+[data-szoba="furdo"] .jt-arnyek, [data-szoba="halo"] .jt-arnyek { display: none; }
 .jt-ugro { position: relative; }
 .jt-rajz svg { display: block; width: 100%; height: auto; overflow: visible; animation: jt-leveg 3s ease-in-out infinite; transform-origin: 50% 97%; }
 .jt-cica.alszik .jt-rajz svg { animation-duration: 4.6s; }
@@ -58,11 +58,9 @@
 
 .jt-habok { position: absolute; inset: 0; pointer-events: none; }
 .jt-habok i { position: absolute; border-radius: 50%; background: rgba(255, 255, 255, .93); border: 3px solid var(--tinta); transform: translate(-50%, -50%); }
-.jt-elo { position: absolute; left: 50%; bottom: 0; width: min(100%, 440px); transform: translateX(-50%); pointer-events: none; }
-.jt-elo svg { display: block; width: 100%; }
-[data-szoba="furdo"] .jt-elo { bottom: 1%; }
+.jt-elo, .jt-elo svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .jt-sotet { position: absolute; inset: 0; background: #171a3d; opacity: 0; transition: opacity .8s; pointer-events: none; }
-.jt-szoba.sotet .jt-sotet { opacity: .55; }
+.jt-szoba.sotet .jt-sotet { opacity: .5; }
 
 .jt-buborek { position: absolute; top: 12px; left: 50%; width: max-content; max-width: 84%; transform: translate(-50%, -8px) scale(.94); opacity: 0; background: var(--papir); border: 3px solid var(--tinta); border-radius: 18px; padding: 8px 14px; font-weight: 700; font-size: 15px; line-height: 1.3; text-align: center; transition: .18s; pointer-events: none; }
 .jt-buborek.van { opacity: 1; transform: translate(-50%, 0); }
@@ -117,8 +115,10 @@
 /* boltban a cica látszik a lap fölött, így egyből látni, hogy áll rajta a ruha */
 .jt-panel.bolt { background: none; }
 .jt-panel.bolt .jt-lap { height: 50%; }
-.bolt-nyitva .jt-cica { bottom: 45% !important; width: min(46%, 200px, 25dvh); }
-.bolt-nyitva .jt-elo { opacity: 0; }
+.jt-hatter, .jt-elo, .jt-cica { transition: translate .3s, scale .3s; }
+.bolt-nyitva .jt-hatter, .bolt-nyitva .jt-elo { translate: 0 -24dvh; }
+.bolt-nyitva .jt-cica { translate: 0 -24dvh; scale: .82; }
+.bolt-nyitva .jt-buborek { opacity: 0; }
 .jt-fulek { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
 .jt-fulek button { border: 3px solid var(--tinta); border-radius: 14px; background: #fff; font-size: 20px; padding: 4px 0; }
 .jt-fulek .aktiv { background: var(--kek); }

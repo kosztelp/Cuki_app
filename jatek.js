@@ -33,7 +33,7 @@
         nyak: [["nyakorv", "Csengős nyakörv", 50, 1], ["csokor", "Csokornyakkendő", 80, 2], ["sal", "Sál", 100, 3], ["medal", "Szívmedál", 150, 5]]
     };
     const BUNDAK = [["#b4d6fb", "Kék (az igazi)", 0, 1], ["#d9c7fb", "Levendula", 120, 2], ["#ffcfe0", "Rózsaszín", 120, 3], ["#c3ecd2", "Menta", 140, 4], ["#ffe0b0", "Barack", 140, 5], ["#ffffff", "Hófehér", 180, 6]];
-    const TAPETAK = [["#fbd9c9", "Barack", 0, 1], ["#cfe6d6", "Zsálya", 70, 1], ["#d8d3f5", "Lila", 70, 2], ["#f8e2a0", "Vajsárga", 90, 3], ["#f9c6d6", "Rózsa", 90, 4]];
+    const TAPETAK = [["#ffffff", "Krémfehér", 0, 1], ["#fbd0b8", "Barack", 60, 1], ["#cfe6d6", "Zsálya", 70, 1], ["#d8d3f5", "Lila", 70, 2], ["#f8e2a0", "Vajsárga", 90, 3], ["#f9c6d6", "Rózsa", 90, 4]];
 
     const CSIKOK = [["ehes", "🍗", "Jóllakottság"], ["tiszta", "🧼", "Tisztaság"], ["kedv", "🎈", "Jókedv"], ["energia", "⚡", "Energia"]];
     const SZOBAK = [["nappali", "🛋️", "Nappali"], ["konyha", "🍽️", "Konyha"], ["furdo", "🛁", "Fürdő"], ["jatszo", "🕹️", "Játékok"], ["halo", "🌙", "Háló"]];
@@ -75,7 +75,9 @@
         ajandekNap: null, ajandekDb: 0, feladat: null, rekord: {}, latta: false
     });
     let J = alap();
+    // (a tapéta csak érvényes színt kaphat: a legelső változatban más volt az alapszín)
     try { J = Object.assign(alap(), JSON.parse(localStorage.getItem(KULCS) || "{}")); } catch (e) { /* sérült mentés */ }
+    if (!TAPETAK.some((t) => t[0] === J.tapeta)) J.tapeta = TAPETAK[0][0];
     const ment = () => { try { localStorage.setItem(KULCS, JSON.stringify(J)); } catch (e) { /* tele / tiltva */ } };
 
     // Az eltelt idő szerint fogynak a csíkok (akkor is, ha be volt zárva az app)
@@ -155,7 +157,7 @@
         <div class="jt-csikok">${CSIKOK.map(([k, i, n]) => `<div class="jt-csik" data-csik="${k}" role="img" aria-label="${n}"><span>${i}</span><div><i></i></div></div>`).join("")}</div>
         <section class="jt-szoba">
             <div class="jt-hatter"></div>
-            <div class="jt-cica"><div class="jt-ugro"><div class="jt-rajz"></div><div class="jt-habok"></div></div></div>
+            <div class="jt-cica"><div class="jt-arnyek"></div><div class="jt-ugro"><div class="jt-rajz"></div><div class="jt-habok"></div></div></div>
             <div class="jt-elo"></div>
             <div class="jt-sotet"></div>
             <div class="jt-buborek" aria-live="polite"></div>
@@ -251,51 +253,32 @@
     }
 
     // ======================= SZOBÁK (háttér) =======================
-    const V = `stroke="#1c1a1e" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"`;
-    function ablak(x, y) {
-        const n = FO.napszak();
-        const eg = { reggel: "#ffe3c2", nappal: "#bfe3ff", este: "#c3a8ee", ejjel: "#27305c" }[n];
-        const egitest = n === "ejjel" || n === "este"
-            ? `<path d="M${x + 66} ${y + 22} a20 20 0 1 0 14 34 a24 24 0 0 1 -14 -34 Z" fill="#ffe9a8"/><circle cx="${x + 24}" cy="${y + 30}" r="2.5" fill="#fff"/><circle cx="${x + 34}" cy="${y + 78}" r="2.5" fill="#fff"/>`
-            : `<circle cx="${x + 70}" cy="${y + 34}" r="14" fill="#ffd166"/>`;
-        const ho = FO.karacsonyVan() ? `<path d="M${x} ${y + 100} q18 -16 34 -6 q22 -12 36 2 q16 -10 30 4 Z" fill="#fff"/>` : "";
-        return `<rect x="${x}" y="${y}" width="100" height="100" rx="12" fill="${eg}"/>${egitest}${ho}<rect x="${x}" y="${y}" width="100" height="100" rx="12" fill="none" ${V}/><path d="M${x + 50} ${y} V${y + 100} M${x} ${y + 50} H${x + 100}" ${V}/>`;
+    // A képeket a forras/szoba_renderelo.py készíti. Koordináták: 390x600, alulra igazítva; a cica ugyanebben áll.
+    // ELO: a kép alsó része a cica elé kerül (kád pereme, takaró széle), KERET: a falon lévő képkeret helye.
+    const ELO = { furdo: "M-50 424.1L23 424 22 426 26 428 34 430 47 432 64 434 84 436 109 437 136 438 165 438 195 438 225 438 254 438 281 437 306 436 326 434 343 432 356 430 364 428 368 426 367 424 440 424.1V600H-50Z", halo: "M-50 428.1L32 428 46 413 59 416 73 415 86 409 100 405 114 406 127 405 141 399 154 393 168 393 181 398 195 402 209 404 222 405 236 407 249 408 263 409 276 410 290 407 304 402 317 401 331 405 344 411 358 427 440 426.7V600H-50Z" };
+    const LAB = { nappali: 34, konyha: 34, furdo: 74, jatszo: 34, halo: 112 };   // ennyivel van a cica lába a kép alja fölött
+    function hatter() {
+        const n = FO.napszak(), sotet = n === "ejjel" || n === "este";
+        const nev = szoba + (szoba === "nappali" && FO.karacsonyVan() ? "_fa" : "");
+        const kep = `<image href="szoba_${nev}_${sotet ? "ejjel" : "nappal"}.webp" width="390" height="600"/>`;
+        const svg = (belso) => `<svg viewBox="0 0 390 600" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">${belso}</svg>`;
+        let extra = "";
+        if (szoba === "nappali") {
+            if (J.tapeta !== TAPETAK[0][0]) extra += `<mask id="falmaszk" maskUnits="userSpaceOnUse" x="0" y="0" width="390" height="600"><image href="szoba_${nev}_maszk.webp" width="390" height="600"/></mask><rect width="390" height="600" fill="${J.tapeta}" mask="url(#falmaszk)" style="mix-blend-mode:multiply"/>`;
+            const nap = FO.egyuttNapok();
+            if (nap != null && nap >= 0) extra += `<g text-anchor="middle" fill="#b5395f" font-weight="800"><text x="301" y="238" font-size="27">${nap}</text><text x="301" y="257" font-size="12.5">nap együtt</text></g>`;
+        }
+        if (n === "reggel") extra += `<rect width="390" height="600" fill="#ffd9b0" opacity=".22" style="mix-blend-mode:multiply"/>`;
+        q(".jt-hatter").innerHTML = svg(kep + extra);
+        q(".jt-elo").innerHTML = ELO[szoba] ? svg(`<clipPath id="elovagas"><path d="${ELO[szoba]}"/></clipPath><g clip-path="url(#elovagas)">${kep}</g>`) : "";
+        szobaEl.style.setProperty("--lab", LAB[szoba]);
     }
-    const keret = (fal, padlo, belso) => `<svg viewBox="0 0 390 460" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg"><rect x="-300" y="-600" width="990" height="960" fill="${fal}"/><rect x="-300" y="350" width="990" height="200" fill="${padlo}"/><path d="M-300 350 H690" ${V}/>${belso}</svg>`;
-    const HATTER = {
-        nappali() {
-            const n = FO.egyuttNapok();
-            const kep = n != null && n >= 0
-                ? `<rect x="252" y="70" width="104" height="84" rx="10" fill="#fffaf0" ${V}/><text x="304" y="108" text-anchor="middle" font-size="25" font-weight="800" fill="#c2416b">${n}</text><text x="304" y="134" text-anchor="middle" font-size="14" font-weight="700" fill="#c2416b">nap együtt</text>` : "";
-            const fa = FO.karacsonyVan()
-                ? `<path d="M336 318 V362" ${V}/><path d="M336 190 L374 256 H356 L386 318 H286 L316 256 H298 Z" fill="#5fae7d" ${V}/><circle cx="336" cy="186" r="9" fill="#ffd166" ${V}/><g stroke="none"><circle cx="330" cy="244" r="6" fill="#ff5c8a"/><circle cx="350" cy="276" r="6" fill="#ffd166"/><circle cx="318" cy="296" r="6" fill="#7ec8ff"/></g>`
-                : `<path d="M340 316 Q316 270 296 262 M340 316 Q342 260 336 226 M340 316 Q362 272 380 266" ${V} fill="none"/><path d="M314 316 H368 L360 366 H322 Z" fill="#e8875a" ${V}/>`;
-            return keret(J.tapeta, "#d9a877", ablak(34, 62) + kep + fa + `<ellipse cx="195" cy="412" rx="158" ry="32" fill="#fff3e2" ${V}/><ellipse cx="195" cy="412" rx="122" ry="21" fill="none" stroke="#ff8fb0" stroke-width="5" stroke-dasharray="2 12" stroke-linecap="round"/>`);
-        },
-        konyha: () => keret("#fff0c9", "#9fc7c4",
-            `<g fill="#fff"><path d="M130 84 H262" ${V}/><path d="M142 84 V56 H172 V84 M190 84 V64 H212 V84" fill="#ff9d9d" ${V}/><circle cx="238" cy="68" r="14" fill="#8fd0b0" ${V}/></g>
-             <rect x="6" y="128" width="92" height="236" rx="16" fill="#eaf6ff" ${V}/><path d="M6 214 H98 M82 156 V190 M82 236 V280" ${V}/><path d="M34 158 q-14 -14 0 -20 q8 0 8 8 q2 -8 10 -7 q12 6 -18 19Z" transform="translate(0 14)" fill="#ff5c8a"/>
-             <rect x="288" y="244" width="120" height="120" fill="#ff9f68" ${V}/><path d="M276 240 H410" ${V} stroke-width="14"/><circle cx="340" cy="304" r="4" fill="#1c1a1e"/><path d="M318 232 q0 -26 22 -26 q22 0 22 26 Z" fill="#7a8cf0" ${V}/>
-             <ellipse cx="195" cy="418" rx="120" ry="19" fill="#7fb0ac"/>`),
-        furdo() {
-            let csempe = "";
-            for (let y = -580; y < 350; y += 62) csempe += `M-300 ${y} H690 `;
-            for (let x = -288; x < 690; x += 62) csempe += `M${x} -600 V350 `;
-            return keret("#c5ecf3", "#f4d3df", `<path d="${csempe}" stroke="#a4d8e2" stroke-width="3" fill="none"/>${ablak(262, 56)}<path d="M52 350 V92 Q52 56 88 56 H112 V84" fill="none" ${V} stroke-width="9"/><path d="M84 84 H140 L130 106 H94 Z" fill="#fff" ${V}/>`);
-        },
-        jatszo: () => keret("#cdc6f7", "#7d72bd",
-            `<path d="M20 60 L64 94 L108 60 L152 94 L196 60 L240 94 L284 60 L328 94 L372 60" fill="none" ${V}/><g ${V}><path d="M46 80 l18 14 l18 -14 l-18 38Z" fill="#ff7aa2"/><path d="M134 80 l18 14 l18 -14 l-18 38Z" fill="#ffd166"/><path d="M222 80 l18 14 l18 -14 l-18 38Z" fill="#7ad7a8"/><path d="M310 80 l18 14 l18 -14 l-18 38Z" fill="#7ec8ff"/></g>
-             <path d="M286 364 V188 Q286 172 302 172 H372 Q388 172 388 188 V364 Z" fill="#ff7aa2" ${V}/><rect x="302" y="192" width="70" height="60" rx="8" fill="#27305c" ${V}/><path d="M318 232 l10 -14 l10 8 l14 -18" stroke="#ffd166" stroke-width="5" fill="none"/><path d="M286 278 H388" ${V}/><circle cx="322" cy="268" r="4"/><circle cx="352" cy="268" r="6" fill="#ffd166"/>
-             <path d="M34 364 V226" stroke="#1c1a1e" stroke-width="26"/><path d="M34 364 V226" stroke="#e9c79b" stroke-width="16"/><rect x="0" y="206" width="86" height="22" rx="10" fill="#fff3e2" ${V}/><circle cx="76" cy="272" r="12" fill="#ffd166" ${V}/><path d="M76 228 V260" ${V}/>
-             <ellipse cx="195" cy="414" rx="140" ry="24" fill="#675ca8"/>`),
-        halo: () => keret("#aebcf0", "#8c7ac0",
-            `${ablak(40, 60)}<g ${V}><path d="M314 350 V262" /><path d="M280 262 L296 208 H332 L348 262 Z" fill="${J.alszik ? "#7d79a8" : "#ffe9a8"}"/></g>
-             <path d="M36 398 V262 Q36 226 72 226 H318 Q354 226 354 262 V398 Z" fill="#ffd9e6" ${V} opacity="1"/><rect x="66" y="280" width="258" height="96" rx="34" fill="#fff" ${V}/>`)
-    };
-    const ELO = {
-        furdo: `<svg viewBox="0 0 390 170" xmlns="http://www.w3.org/2000/svg"><path d="M58 150 l-12 16 M332 150 l12 16" ${V} stroke-width="10"/><path d="M30 34 H360 Q356 152 290 156 H100 Q34 152 30 34 Z" fill="#fff" ${V}/><rect x="16" y="20" width="358" height="25" rx="12" fill="#fff" ${V}/><g fill="#e9f8ff" stroke="#1c1a1e" stroke-width="4"><circle cx="82" cy="16" r="13"/><circle cx="110" cy="12" r="10"/><circle cx="292" cy="13" r="12"/><circle cx="318" cy="17" r="9"/></g></svg>`,
-        halo: `<svg viewBox="0 0 390 170" xmlns="http://www.w3.org/2000/svg"><path d="M22 62 Q195 22 368 62 V170 H22 Z" fill="#7a8cf0" ${V}/><path d="M22 62 Q195 22 368 62 V92 Q195 52 22 92 Z" fill="#fff" ${V}/><g fill="#ffd166"><circle cx="82" cy="126" r="7"/><circle cx="160" cy="112" r="7"/><circle cx="238" cy="130" r="7"/><circle cx="312" cy="114" r="7"/></g></svg>`
-    };
+    // A cica együtt méreteződik a háttérrel (a kép kitölti a szobát)
+    function meretez() {
+        const r = szobaEl.getBoundingClientRect();
+        if (r.width) szobaEl.style.setProperty("--lepek", Math.max(r.width / 390, r.height / 600));
+    }
+    if (window.ResizeObserver) new ResizeObserver(meretez).observe(szobaEl); else window.addEventListener("resize", meretez);
 
     // ======================= TÁLCA (szobánként) =======================
     const TALCA = {
@@ -322,8 +305,7 @@
         szoba = uj;
         gyoker.dataset.szoba = uj;
         hab = oblit = 0; habok.innerHTML = "";
-        q(".jt-hatter").innerHTML = HATTER[uj]();
-        q(".jt-elo").innerHTML = ELO[uj] || "";
+        hatter(); meretez();
         gyoker.querySelectorAll(".jt-nav button").forEach((b) => b.classList.toggle("aktiv", b.dataset.szoba === uj));
         gyoker.querySelectorAll(".jt-nav button").forEach((b) => b.setAttribute("aria-current", b.dataset.szoba === uj ? "page" : "false"));
         talcaFrissit(); cicaFrissit();
@@ -574,7 +556,7 @@
                 if (J.erme < ar) return nincsPenz();
                 J.erme -= ar; J.van.push(id); J[ful] = id; hang("csillag"); xp(5);
             } else { J[ful] = J[ful] === id && RUHAK[ful] ? null : id; FO.Hang.pattan(); }
-            if (ful === "tapeta") q(".jt-hatter").innerHTML = HATTER[szoba]();
+            if (ful === "tapeta") hatter();
             else { arcot("boldog", 1300); ugrik(); mond(SZ.uj); }
         }
         ment(); talcaFrissit(); frissit(); boltPanel(ful);
@@ -634,12 +616,13 @@
     });
 
     // ======================= NYITÁS / ZÁRÁS =======================
-    let ora = 0;
+    let ora = 0, hatterNapszak = FO.napszak();
     function utem() {
         if (document.hidden || gyoker.hidden) return;
         const aludt = J.alszik, ebredt = idoTelik();
         if (aludt && ebredt) { mond(SZ.ebred); szobaba("halo"); }
         else if (J.alszik && szoba === "halo") { const t = talca.querySelector(".jt-tipp"); if (t) t.textContent = alvasIdo(); szall("💤"); }
+        if (hatterNapszak !== FO.napszak()) { hatterNapszak = FO.napszak(); hatter(); }
         frissit(); ment();
     }
     function nyit() {
