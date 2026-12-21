@@ -24,12 +24,17 @@ Egy kis kék cica a telefon kezdőképernyőjén, aki szeretetre vágyik.
   - Bolt és öltözködés: kaják, sapkák, szemüvegek, nyakba valók, bundaszínek, tapéták. Szintlépéssel újak nyílnak meg.
   - Napi ajándék és naponta 3 feladat.
   - Az itteni etetés, játék és simogatás a főoldali szíveket is tölti.
+- 🗺️ **Utazásaink:** térképen és kártyákon, sorban a közös helyek. A „Végigjárjuk” gombbal a két cica végigmegy az úton.
+  - Az alap lista a `beallitasok.js` `utazasok` részében van. Az appban ➕ gombbal adható hozzá új hely, ✏️ gombbal dátum és jegyzet.
+  - Az appban felvett adatok csak azon a telefonon tárolódnak.
 - 📴 Internet nélkül is működik.
 
 ## Képek
 
 - Az eredeti 11 kép 6x nagyobb felbontású lett, éles körvonallal és átlátszó háttérrel (`forras/kep_elesito.py`).
 - 9 új kép készült ugyanebben a stílusban (`forras/uj_cicak_rajzolo.py`): halat eszik, gombolyaggal játszik, párnán alszik, reggel integet, cetlit hoz, partizik, ajándékot ad (decemberben), könnyes, puszit küld.
+
+Az utazások térképe a [Natural Earth](https://www.naturalearthdata.com/) közkincs adataiból készült (`forras/terkep_keszito.py`).
 
 ## Testreszabás
 

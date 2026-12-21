@@ -71,13 +71,14 @@ window.RajzoltCica = (() => {
     function svg(allapot, meret) {
         const a = Object.assign({ arc: "nyugodt", bunda: "#b4d6fb", piszok: 0 }, allapot);
         const arc = ARCOK[a.arc] || ARCOK.nyugodt;
+        const pir = "cicapir" + (a.azon || "");
         const foltok = Math.round(a.piszok * PISZOK.length);
         return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${DOBOZ}"${meret ? ` width="${meret}" height="${Math.round(meret * 620 / 560)}"` : ""}>` +
-            `<defs><radialGradient id="cicapir"><stop offset="0" stop-color="#f79abf" stop-opacity=".95"/><stop offset="1" stop-color="#f7a9c8" stop-opacity="0"/></radialGradient></defs>` +
+            `<defs><radialGradient id="${pir}"><stop offset="0" stop-color="#f79abf" stop-opacity=".95"/><stop offset="1" stop-color="#f7a9c8" stop-opacity="0"/></radialGradient></defs>` +
             `<g class="rc-farok">${vonal(FAROK, a.bunda)}</g>` +
             vonal(TEST, a.bunda) +
             PISZOK.slice(0, foltok).map((d) => `<path d="${d}" fill="#8a6b4f" opacity=".55"/>`).join("") +
-            `<ellipse cx="116" cy="197" rx="44" ry="23" fill="url(#cicapir)"/><ellipse cx="336" cy="197" rx="44" ry="23" fill="url(#cicapir)"/>` +
+            `<ellipse cx="116" cy="197" rx="44" ry="23" fill="url(#${pir})"/><ellipse cx="336" cy="197" rx="44" ry="23" fill="url(#${pir})"/>` +
             `<g class="rc-szem">${arc.szem}</g><g class="rc-szaj">${arc.szaj}</g>` +
             (a.nyak ? RUHAK[a.nyak] || "" : "") +
             mancs(78, 296, 1, a.bunda) + mancs(377, 296, -1, a.bunda) +
