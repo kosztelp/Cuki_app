@@ -16,9 +16,7 @@ window.BEALLITASOK = {
     // Ezeken a napokon ez az üzenet jelenik meg a cetliben és a köszöntőben, a többi nem.
     // Formátum: datum "ÉÉÉÉ-HH-NN"
     egyszeri: [
-        { datum: "2026-11-27", szoveg: "Sok sikert a vizsgához, {nev}! 🍀", cetli: "Sok sikert a vizsgához, {nev}! 🍀 Hiszek benned, és szurkolok neked! Szeretlek! ❤️" },
-        { datum: "2026-12-10", szoveg: "Sok sikert a vizsgához, {nev}! 🍀", cetli: "Sok sikert a vizsgához, {nev}! 🍀 Hiszek benned, és szurkolok neked! Szeretlek! ❤️" },
-        { datum: "2026-12-15", szoveg: "Sok sikert a vizsgához, {nev}! 🍀", cetli: "Sok sikert a vizsgához, {nev}! 🍀 Hiszek benned, és szurkolok neked! Szeretlek! ❤️" }
+        { datum: "2027-01-05", szoveg: "Sok sikert a vizsgához, {nev}! 🍀", cetli: "Sok sikert a mai vizsgához, {nev}! 🍀 Hiszek benned, és szurkolok neked! Szeretlek! ❤️" }
     ],
 
     // Életcsík (3 szív): ennyi óra után ürül ki egy-egy szív.
