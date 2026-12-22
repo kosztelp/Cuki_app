@@ -32,6 +32,10 @@ window.BEALLITASOK = {
     // Alvás: ennyi óra ébrenlét után a cica magától elalszik (eepyzek), és ennyi óráig alszik.
     alvas: { ebrenOra: 10, alvasOra: 1 },
 
+    // Cicagondozó játék (🎮). Óránként ennyi százalékot fogynak a csíkok.
+    //  alvasTolt: alvás közben óránként ennyi energiát kap vissza.
+    jatek: { ehes: 8, tiszta: 4, kedv: 7, energia: 5, alvasTolt: 120, kezdoErme: 60 },
+
     // Becenevek: a cica ezek közül választ, amikor megszólítja (a szövegekben {nev}).
     becenevek: ["Cuki", "Hehi", "Szívem"],
 

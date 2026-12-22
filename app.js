@@ -1279,6 +1279,15 @@
         }
     }
 
+    // Kapocs a cicagondozó játékhoz (jatek.js): ami ott történik, az itt is tölti a szíveket
+    window.KekCica = {
+        Hang, konfetti, rezges, nevvel, napszak, karacsonyVan, egyuttNapok, datumKulcs, hangGombFrissit,
+        hangVan: () => A.hang,
+        etetett: () => igenyTeljesul("utolsoEtetes"),
+        jatszott: () => igenyTeljesul("utolsoJatek"),
+        szeretett: szeretetSzivTolt
+    };
+
     // Csak teszteléshez (?teszt=1)
     if (URLP.get("teszt") === "1") window.__kekcica = { kepBeallit };
 
