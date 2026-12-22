@@ -36,6 +36,18 @@ window.BEALLITASOK = {
     //  alvasTolt: alvás közben óránként ennyi energiát kap vissza.
     jatek: { ehes: 8, tiszta: 4, kedv: 7, energia: 5, alvasTolt: 120, kezdoErme: 60 },
 
+    // Utazásaink (🗺️), időrendben. lat/lon: a hely koordinátái, orszag: kétbetűs országkód.
+    // Nem kötelező: datum "ÉÉÉÉ-HH-NN", jegyzet, ruha (miben álljanak ott a cicák; a nevek a rajzolt_cica.js RUHAK listájában).
+    utazasok: [
+        { hely: "Bad Kleinkirchheim", orszag: "AT", lat: 46.81, lon: 13.80, jel: "⛷️", jegyzet: "Itt síeltünk együtt!", ruha: { sapka: "sapka", nyak: "sal" } },
+        { hely: "Málta", orszag: "MT", lat: 35.90, lon: 14.51, jel: "☀️", ruha: { szem: "napszemuveg" } },
+        { hely: "Athén", orszag: "GR", lat: 37.98, lon: 23.73, jel: "🏛️", ruha: { sapka: "kalaz" } },
+        { hely: "Agistri", orszag: "GR", lat: 37.70, lon: 23.35, jel: "🏝️", ruha: { sapka: "virag", szem: "napszemuveg" } },
+        { hely: "Tallinn", orszag: "EE", lat: 59.44, lon: 24.75, jel: "🏰", ruha: { nyak: "sal" } },
+        { hely: "Helsinki", orszag: "FI", lat: 60.17, lon: 24.94, jel: "🌊", ruha: { sapka: "sapka" } },
+        { hely: "Krakkó", orszag: "PL", lat: 50.06, lon: 19.94, jel: "🐉", ruha: { nyak: "csokor" } }
+    ],
+
     // Becenevek: a cica ezek közül választ, amikor megszólítja (a szövegekben {nev}).
     becenevek: ["Cuki", "Hehi", "Szívem"],
 

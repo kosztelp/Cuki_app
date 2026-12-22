@@ -1,0 +1,54 @@
+/* Utazásaink: térkép és idővonal */
+.utazas-csik { width: 100%; display: flex; align-items: center; gap: 8px; border: 0; border-radius: 16px; background: #e6f1fb; padding: 9px 14px; font-size: 14px; cursor: pointer; text-align: left; -webkit-tap-highlight-color: transparent; }
+.utazas-csik span { font-size: 18px; } .utazas-csik small { flex: 1; font-size: 13px; text-align: right; } .utazas-csik i { font-style: normal; font-size: 20px; line-height: 1; }
+
+.ut { --rozsa: #e0366a; --tenger: #cfe4f3; position: fixed; inset: 0; z-index: 40; max-width: 640px; margin: 0 auto; display: flex; flex-direction: column; background: #fff; color: #33475b; animation: elotunik .2s ease; }
+.ut[hidden], .ut [hidden] { display: none !important; }
+.terkepen #widget, .terkepen .hatter-reteg { visibility: hidden; }
+.ut button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.ut button:focus-visible, #utazasLap button:focus-visible { outline: 3px solid var(--rozsa, #e0366a); outline-offset: 2px; }
+.ut-fej { display: flex; align-items: center; gap: 10px; padding: calc(env(safe-area-inset-top) + 10px) 12px 10px; }
+.ut-fej h1 { flex: 1; margin: 0; font-size: 21px; }
+.ut-kerek { width: 40px; height: 40px; border: 0; border-radius: 50%; background: #eef4fb; font-size: 20px; font-weight: 700; line-height: 1; padding: 0; flex-shrink: 0; }
+.ut-lejatszas { border: 0; border-radius: 20px; height: 40px; padding: 0 16px; background: var(--rozsa); color: #fff; font-size: 14px; font-weight: 700; white-space: nowrap; flex-shrink: 0; }
+@media (max-width: 350px) { .ut-fej h1 { font-size: 18px; } .ut-lejatszas { padding: 0 12px; } }
+
+.ut-terkep { position: relative; flex: 1; min-height: 0; overflow: hidden; background: var(--tenger); touch-action: none; cursor: grab; }
+.ut-terkep > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ut-foldek path { fill: #fbf6ea; stroke: #d9cdb4; stroke-width: 1; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.ut-foldek .jart { fill: #ffc6d6; stroke: #f191ae; }
+.ut-vonalak { pointer-events: none; }
+.ut-ut { fill: none; stroke: var(--rozsa); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 1 8; }
+.ut-szar { stroke: #33475b; stroke-width: 1.5; } .ut-vonalak circle { fill: #33475b; }
+.ut-tuk button { position: absolute; left: -15px; top: -15px; width: 30px; height: 30px; padding: 0; border: 3px solid #fff; border-radius: 50%; background: var(--rozsa); color: #fff; font-weight: 800; font-size: 13px; box-shadow: 0 2px 6px rgba(40, 50, 90, .35); }
+.ut-tuk .aktiv { background: #33475b; }
+.ut-cicak { position: absolute; left: 0; top: 0; pointer-events: none; }
+.ut-cicak div { position: absolute; bottom: 0; left: -40px; width: 80px; display: flex; animation: ut-lep .5s ease-in-out infinite alternate; transform-origin: 50% 100%; filter: drop-shadow(0 2px 2px rgba(40, 50, 90, .3)); }
+.ut-cicak svg { width: 52px; flex: none; overflow: visible; } .ut-cicak svg + svg { margin-left: -20px; }
+.ut-cicak.erkezik div { animation: jt-ugrik .5s cubic-bezier(.3, 1.4, .5, 1), ut-lep .5s ease-in-out .5s infinite alternate; }
+@keyframes ut-lep { from { transform: rotate(-4deg); } to { transform: rotate(4deg) translateY(-2px); } }
+.ut-zoom { position: absolute; right: 10px; bottom: 10px; display: grid; gap: 8px; }
+.ut-zoom .ut-kerek { background: #fff; box-shadow: 0 2px 8px rgba(40, 50, 90, .2); }
+.ut-sugo { position: absolute; left: 12px; right: 12px; top: 12px; display: flex; align-items: center; justify-content: space-between; background: #33475b; color: #fff; border-radius: 16px; padding: 10px 10px 10px 16px; font-weight: 700; font-size: 15px; }
+.ut-sugo button { border: 0; border-radius: 12px; background: #fff; padding: 8px 14px; font-weight: 700; }
+
+.ut-also { padding-bottom: max(12px, env(safe-area-inset-bottom)); }
+.ut-ossz { margin: 0; padding: 12px 16px 4px; font-size: 14px; } .ut-ossz b { font-size: 18px; color: var(--rozsa); } .ut-ossz b:not(:first-child) { margin-left: 8px; }
+.ut-lista { position: relative; list-style: none; display: flex; gap: 12px; overflow-x: auto; margin: 0; padding: 18px 16px 6px; scrollbar-width: none; }
+.ut-lista::-webkit-scrollbar { display: none; }
+.ut-lista li { position: relative; flex: 0 0 156px; }
+.ut-lista li:not(:last-child)::after { content: ""; position: absolute; top: -8px; left: 44px; width: 126px; border-top: 3px dotted #f191ae; }
+.ut-kartya { width: 100%; height: 146px; border: 2px solid transparent; border-radius: 20px; background: #f3f7fb; padding: 18px 12px 10px; text-align: left; display: flex; flex-direction: column; gap: 2px; overflow: hidden; }
+.ut-kartya.aktiv { background: #ffeaf1; border-color: var(--rozsa); }
+.ut-szam { position: absolute; top: -20px; left: 12px; width: 26px; height: 26px; border-radius: 50%; background: var(--rozsa); color: #fff; font-size: 13px; font-weight: 800; display: grid; place-items: center; z-index: 1; }
+.ut-jel { font-size: 27px; line-height: 1.2; } .ut-kartya b { font-size: 15px; line-height: 1.2; } .ut-kartya small { font-size: 12.5px; }
+.ut-kartya em { font-size: 12.5px; font-style: normal; font-weight: 600; color: #a82f57; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.ut-toll { position: absolute; top: 6px; right: 4px; width: 40px; height: 40px; border: 0; background: none; font-size: 15px; }
+.ut-uj { border: 2px dashed #b9cde0; background: #fff; }
+
+#utazasLap[hidden], #utazasLap [hidden] { display: none; }
+.ut-talalat { display: grid; } .ut-talalat button { border: 0; border-bottom: 1px solid #e2e9f2; background: none; text-align: left; padding: 11px 4px; font-size: 16px; cursor: pointer; } .ut-talalat small { color: #60768b; }
+.ut-jelek { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin-top: 14px; }
+.ut-jelek button { border: 2px solid transparent; border-radius: 12px; background: #f3f7fb; font-size: 23px; padding: 5px 0; cursor: pointer; } .ut-jelek .aktiv { border-color: #e0366a; background: #ffeaf1; }
+.ut-link { border: 0; background: none; padding: 6px 0; font-weight: 700; font-size: 14px; color: #c2416b; cursor: pointer; }
+@media (prefers-reduced-motion: reduce) { .ut-cicak div { animation: none; } }

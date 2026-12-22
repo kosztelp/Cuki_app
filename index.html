@@ -15,6 +15,7 @@
 
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="jatek.css">
+    <link rel="stylesheet" href="utazas.css">
 </head>
 <body class="napszak-nappal">
 
@@ -54,6 +55,8 @@
         </div>
 
         <div class="status-text" id="statusText">Betöltés...</div>
+
+        <button class="utazas-csik" id="utazasGomb" type="button">🗺️ Utazásaink</button>
 
         <div class="button-row">
             <button class="btn sleep-button" id="sadBtn" type="button" aria-label="Alvás">😴</button>
@@ -133,6 +136,26 @@
     <!-- Cicagondozó játék (jatek.js tölti fel) -->
     <div class="jt" id="jatekNezet" role="dialog" aria-label="Cicagondozó játék" hidden></div>
 
+    <!-- Utazásaink (utazas.js tölti fel) -->
+    <div class="ut" id="utazasNezet" role="dialog" aria-label="Utazásaink" hidden></div>
+    <div class="lap-hatter" id="utazasLap" hidden>
+        <div class="lap">
+            <button class="bezar" data-bezar type="button" aria-label="Bezárás">✕</button>
+            <h2 id="utCim">Új közös hely</h2>
+            <div id="utHelyMezo">
+                <label class="mezo"><span>Hol voltatok?</span><input type="text" id="utHely" maxlength="40" autocomplete="off" placeholder="pl. Velence"></label>
+                <div class="ut-talalat" id="utVarosok"></div>
+                <p class="halvany" id="utHol"></p>
+                <button class="ut-link" id="utTerkepen" type="button">Kijelölöm a térképen</button>
+            </div>
+            <div class="ut-jelek" id="utJelek"></div>
+            <label class="mezo"><span>Mikor? (nem kötelező)</span><input type="date" id="utDatum"></label>
+            <label class="mezo"><span>Jegyzet (nem kötelező)</span><input type="text" id="utJegyzet" maxlength="80" placeholder="Mi volt a legjobb?"></label>
+            <div class="lap-gombok"><button class="nagy-gomb" id="utMentes" type="button">Mentés</button><button class="nagy-gomb masodlagos" id="utTorles" type="button">Törlés</button></div>
+            <p class="uzenet" id="utUzenet"></p>
+        </div>
+    </div>
+
     <div class="konfetti-reteg" id="konfetti" aria-hidden="true"></div>
 
     <script src="beallitasok.js"></script>
@@ -140,5 +163,7 @@
     <script src="rajzolt_cica.js"></script>
     <script src="minijatekok.js"></script>
     <script src="jatek.js"></script>
+    <script src="terkep_adat.js"></script>
+    <script src="utazas.js"></script>
 </body>
 </html>
