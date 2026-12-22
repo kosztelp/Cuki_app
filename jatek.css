@@ -129,6 +129,7 @@
 .jt-arukep svg { height: 46px; width: 72px; }
 .jt-arukep u { width: 42px; height: 42px; border-radius: 50%; border: 3px solid var(--tinta); }
 .jt-aruk b { display: block; font-size: 12px; line-height: 1.2; } .jt-aruk em { font-style: normal; font-weight: 800; font-size: 13px; }
+.jt-aruk small { display: block; font-size: 12px; font-weight: 600; }
 .jt-aruk i { position: absolute; top: 4px; right: 6px; font-style: normal; font-weight: 800; font-size: 12px; background: var(--sarga); border-radius: 9px; padding: 1px 6px; }
 .jt-aruk .rajta { background: var(--kek); } .jt-aruk .draga em { color: #c0304f; }
 .jt-aruk .zart { background: #ece7e0; } .jt-aruk .zart .jt-arukep { opacity: .45; }

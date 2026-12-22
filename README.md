@@ -19,7 +19,7 @@ Egy kis kék cica a telefon kezdőképernyőjén, aki szeretetre vágyik.
 - 🖼️ **Saját matricák** (⚙️ Beállítások, ugyanitt a hang ki/be): fotóból vagy kimásolt Apple-matricából. Ha a kép háttere egyszínű, azt is kivágja.
 - 🎮 **Cicagondozó játék** (a fenti 🎮 gomb nyitja, a főoldal közben változatlan):
   - 4 szükséglet (🍗 jóllakottság, 🧼 tisztaság, 🎈 jókedv, ⚡ energia), ezek bezárt appnál is fogynak. A cica nem betegszik meg és nem hal meg.
-  - 5 szoba: nappali, konyha (húzós etetés), fürdő (szappan, zuhany), játékok, háló (alvás).
+  - 5 szoba: nappali, konyha (húzós etetés; a hal, a tej és az eper mindig ingyen van, a bolti ételek többet töltenek), fürdő (szappan, zuhany), játékok, háló (alvás).
   - 4 minijáték: Haleső, Felhőugró, Memória, Kapd el! Ezekkel érmét és tapasztalatot lehet gyűjteni.
   - Bolt és öltözködés: kaják, sapkák, szemüvegek, nyakba valók, bundaszínek, tapéták. Szintlépéssel újak nyílnak meg.
   - Napi ajándék és naponta 3 feladat.
