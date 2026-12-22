@@ -173,6 +173,7 @@
         buborek = q(".jt-buborek"), effekt = q(".jt-effekt"), talca = q(".jt-talca"), panel = q(".jt-panel"), miniEl = q(".jt-mini");
 
     let szoba = "nappali", ideiglenesArc = null, arcIdo = 0, hab = 0, oblit = 0;
+    let szerszam = null, lemosva = false;   // fürdő: mi van épp a kézben, és kész-e már a fürdetés
 
     // ======================= CICA =======================
     function arc() {
@@ -290,7 +291,7 @@
             return `<div class="jt-kajak"><button type="button" class="jt-bolt" data-tesz="bolt"><span>🛍️</span>Bolt</button>${van.map((k) => `<button type="button" data-kaja="${k.id}" aria-label="${k.nev}, ${J.kaja[k.id]} db"><span>${k.ikon}</span><b>${J.kaja[k.id]}</b></button>`).join("")}</div>
                 <p class="jt-tipp">${van.length ? "Húzd a kaját a cicához, vagy koppints rá" : "Üres a kamra! Vegyél valamit a boltban"}</p>`;
         },
-        furdo: () => `<div class="jt-kajak kozepen"><button type="button" data-szerszam="szappan" aria-label="Szappan"><span>🧼</span></button><button type="button" data-szerszam="zuhany" aria-label="Zuhany"><span>🚿</span></button></div><p class="jt-tipp">Dörzsöld be szappannal, aztán öblítsd le</p>`,
+        furdo: () => `<div class="jt-kajak kozepen">${[["szappan", "🧼", "Szappan"], ["zuhany", "🚿", "Zuhany"]].map(([k, i, n]) => `<button type="button" data-szerszam="${k}" class="${szerszam === k ? "kezben" : ""}" aria-pressed="${szerszam === k}" aria-label="${n}"><span>${i}</span></button>`).join("")}</div><p class="jt-tipp">${szerszam === "szappan" ? "Most dörzsöld be a cicát!" : szerszam === "zuhany" ? "Most húzd végig a vizet a cicán!" : "Válaszd a szappant, aztán a zuhanyt"}</p>`,
         jatszo: () => `<div class="jt-jatekok">${Mini.lista.map((m) => `<button type="button" data-mini="${m.id}" style="--sz:${m.szin}"><span>${m.ikon}</span><b>${m.nev}</b><small>${J.rekord[m.id] ? "Rekord: " + J.rekord[m.id] : "Új!"}</small></button>`).join("")}</div>`,
         halo: () => `<button type="button" class="jt-lampa" data-tesz="lampa">${J.alszik ? "💡 Ébresztő!" : "🌙 Lámpaoltás"}</button><p class="jt-tipp">${J.alszik ? alvasIdo() : "Alvás közben visszatölt az energiája"}</p>`
     };
@@ -304,7 +305,7 @@
         if (J.alszik && uj !== "halo") { mond(SZ.alszik); ertesit("A cica alszik. A hálóban tudod felébreszteni."); return; }
         szoba = uj;
         gyoker.dataset.szoba = uj;
-        hab = oblit = 0; habok.innerHTML = "";
+        hab = oblit = 0; habok.innerHTML = ""; szerszam = null; lemosva = false;
         hatter(); meretez();
         gyoker.querySelectorAll(".jt-nav button").forEach((b) => b.classList.toggle("aktiv", b.dataset.szoba === uj));
         gyoker.querySelectorAll(".jt-nav button").forEach((b) => b.setAttribute("aria-current", b.dataset.szoba === uj ? "page" : "false"));
@@ -324,6 +325,12 @@
         if (!simi) return;
         const d = Math.hypot(e.clientX - simi.x, e.clientY - simi.y);
         simi = { x: e.clientX, y: e.clientY }; simiTav += d; simiMozg += d;
+        if (szoba === "furdo" && szerszam) {      // szappan vagy zuhany van a kézben: ez most nem simogatás
+            if (!kezben) { kezben = document.createElement("div"); kezben.className = "jt-szellem"; kezben.textContent = szerszam === "szappan" ? "🧼" : "🚿"; gyoker.appendChild(kezben); }
+            kezben.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
+            if (cicahoz(e.clientX, e.clientY)) dorzsol(szerszam, d, e.clientX, e.clientY);
+            return;
+        }
         if (simiTav < 70) return;
         simiTav = 0;
         FO.Hang.dorombol(); FO.rezges(8);
@@ -334,7 +341,10 @@
         arcot("boldog", 900); fejlec();
         if (Date.now() - simiSzoveg > 2500) { simiSzoveg = Date.now(); mond(SZ.simi); }
     });
+    let kezben = null;
+    const elenged = () => { if (kezben) { kezben.remove(); kezben = null; } };
     const simiVege = () => {
+        elenged();
         if (!simi) return;
         simi = null;
         if (simiMozg < 12) {
@@ -344,7 +354,7 @@
         ment();
     };
     cicaEl.addEventListener("pointerup", simiVege);
-    cicaEl.addEventListener("pointercancel", () => { simi = null; ment(); });
+    cicaEl.addEventListener("pointercancel", () => { elenged(); simi = null; ment(); });
     szobaEl.addEventListener("pointermove", (e) => nezzen(e.clientX, e.clientY));
     function nezzen(x, y) {
         const r = rajz.getBoundingClientRect();
@@ -369,6 +379,7 @@
             const s = document.createElement("div");
             s.className = "jt-szellem"; s.textContent = huzas.b.querySelector("span").textContent;
             gyoker.appendChild(s); huzas.szellem = s; huzas.b.classList.add("huzva");
+            if (huzas.b.dataset.szerszam) szerszam = huzas.b.dataset.szerszam;
             try { huzas.b.setPointerCapture(e.pointerId); } catch (_) { /* régi böngésző */ }
         }
         huzas.szellem.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
@@ -386,7 +397,7 @@
         h.b.classList.remove("huzva");
         if (!h.szellem) return;
         h.szellem.remove(); nemKoppint = Date.now();
-        if (!h.b.dataset.kaja) { ment(); return; }
+        if (!h.b.dataset.kaja) { ment(); talcaFrissit(); return; }
         if (!megszakadt && cicahoz(e.clientX, e.clientY)) etet(h.b.dataset.kaja); else arcot(null);
     }
     window.addEventListener("pointerup", (e) => huzasVege(e, false));
@@ -416,6 +427,7 @@
     function dorzsol(mi, tav, x, y) {
         const r = ugro.getBoundingClientRect();
         if (mi === "szappan") {
+            lemosva = false;
             if (hab >= 100) return;
             hab = Math.min(100, hab + tav / 14); oblit = 0;
             while (habok.children.length < hab / 4) {
@@ -427,13 +439,14 @@
             return;
         }
         if (Math.random() < .5) szall("💧", x, y + 20);
-        if (hab < 40) { if (Date.now() - habSzoveg > 2600) { habSzoveg = Date.now(); mond(SZ.elobbSzappan); } return; }
+        if (lemosva) return;                      // már tiszta, mehet még rá a víz
+        if (hab <= 0) { if (Date.now() - habSzoveg > 2600) { habSzoveg = Date.now(); mond(SZ.elobbSzappan); } return; }
         oblit += tav / 9;
         const marad = Math.max(0, Math.round(hab / 4 * (1 - oblit / 100)));
         while (habok.children.length > marad) habok.lastChild.remove();
         if (oblit < 100) return;
         const kosz = J.tiszta < 90;
-        J.tiszta = szorit(J.tiszta + hab); J.kedv = szorit(J.kedv + 4); hab = oblit = 0;
+        J.tiszta = szorit(J.tiszta + hab); J.kedv = szorit(J.kedv + 4); hab = oblit = 0; lemosva = true;
         halad("furdet"); if (kosz) xp(10);
         hang("csillag"); szall(["✨", "🫧"], null, null, 10); arcot("boldog", 2200); ugrik(); mond(SZ.oblit);
         ment(); frissit();
@@ -444,7 +457,12 @@
         const b = e.target.closest("button");
         if (!b || Date.now() - nemKoppint < 350) return;
         if (b.dataset.kaja) return etet(b.dataset.kaja);
-        if (b.dataset.szerszam) {      // koppintásra is működik, húzás nélkül
+        if (b.dataset.szerszam) {      // koppintásra a kézbe kerül (újabb koppintásra leteszi), utána a cicán kell húzni
+            if (e.detail) {
+                szerszam = szerszam === b.dataset.szerszam ? null : b.dataset.szerszam;
+                FO.Hang.pattan(); talcaFrissit(); return;
+            }
+            // billentyűzetről nincs húzás, ott a gomb magától dolgozik
             const r = rajz.getBoundingClientRect();
             for (let i = 0; i < 6; i++) dorzsol(b.dataset.szerszam, 75, r.left + r.width * (.25 + Math.random() * .5), r.top + r.height * (.3 + Math.random() * .45));
             return;
