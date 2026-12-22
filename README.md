@@ -16,7 +16,7 @@ Egy kis kék cica a telefon kezdőképernyőjén, aki szeretetre vágyik.
 - 💞 **Együtt X napja:** évfordulón, hónapfordulón és minden 100. napon konfetti jár.
 - 🌙 **Napszakok:** reggel köszön, este csillagok jönnek elő, éjjel a cica alszik (Zzz).
 - 🎄 **Karácsonyi mód** decemberben: hóesés és mikulássapka.
-- 🖼️ **Saját matricák:** fotóból vagy kimásolt Apple-matricából. Ha a kép háttere egyszínű, azt is kivágja.
+- 🖼️ **Saját matricák** (⚙️ Beállítások, ugyanitt a hang ki/be): fotóból vagy kimásolt Apple-matricából. Ha a kép háttere egyszínű, azt is kivágja.
 - 🎮 **Cicagondozó játék** (a fenti 🎮 gomb nyitja, a főoldal közben változatlan):
   - 4 szükséglet (🍗 jóllakottság, 🧼 tisztaság, 🎈 jókedv, ⚡ energia), ezek bezárt appnál is fogynak. A cica nem betegszik meg és nem hal meg.
   - 5 szoba: nappali, konyha (húzós etetés), fürdő (szappan, zuhany), játékok, háló (alvás).
@@ -25,7 +25,7 @@ Egy kis kék cica a telefon kezdőképernyőjén, aki szeretetre vágyik.
   - Napi ajándék és naponta 3 feladat.
   - Az itteni etetés, játék és simogatás a főoldali szíveket is tölti.
 - 🗺️ **Utazásaink:** térképen és kártyákon, sorban a közös helyek. A „Végigjárjuk” gombbal a két cica végigmegy az úton.
-  - Az alap lista a `beallitasok.js` `utazasok` részében van. Az appban ➕ gombbal adható hozzá új hely, ✏️ gombbal dátum és jegyzet.
+  - Az alap lista a `beallitasok.js` `utazasok` részében van. Az appban ➕ gombbal adható hozzá új hely, ✏️ gombbal dátum, jegyzet és bármilyen emoji.
   - Az appban felvett adatok csak azon a telefonon tárolódnak.
 - 📴 Internet nélkül is működik.
 
