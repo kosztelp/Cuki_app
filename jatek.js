@@ -16,17 +16,20 @@
     const szorit = (n) => Math.max(0, Math.min(100, n));
 
     // ======================= KÍNÁLAT =======================
+    // ar: 0 = alapétel, mindig van belőle ingyen. A bolti (fizetős) ételek jobban töltenek.
     const KAJAK = [
-        { id: "hal", ikon: "🐟", nev: "Hal", ar: 6, ehes: 22, kedv: 3 },
-        { id: "tej", ikon: "🥛", nev: "Tej", ar: 4, ehes: 12, kedv: 4 },
-        { id: "rak", ikon: "🍤", nev: "Rák", ar: 9, ehes: 26, kedv: 8 },
-        { id: "csirke", ikon: "🍗", nev: "Csirke", ar: 12, ehes: 40, kedv: 4 },
-        { id: "szusi", ikon: "🍣", nev: "Szusi", ar: 14, ehes: 34, kedv: 12 },
-        { id: "eper", ikon: "🍓", nev: "Eper", ar: 5, ehes: 8, kedv: 10 },
-        { id: "fagyi", ikon: "🍦", nev: "Fagyi", ar: 10, ehes: 12, kedv: 20 },
-        { id: "torta", ikon: "🍰", nev: "Torta", ar: 16, ehes: 24, kedv: 26 },
-        { id: "kave", ikon: "☕", nev: "Kávé", ar: 15, ehes: 2, kedv: 5, energia: 30 }
+        { id: "hal", ikon: "🐟", nev: "Hal", ar: 0, ehes: 15, kedv: 2 },
+        { id: "tej", ikon: "🥛", nev: "Tej", ar: 0, ehes: 10, kedv: 3 },
+        { id: "eper", ikon: "🍓", nev: "Eper", ar: 0, ehes: 8, kedv: 5 },
+        { id: "rak", ikon: "🍤", nev: "Rák", ar: 9, ehes: 30, kedv: 8 },
+        { id: "csirke", ikon: "🍗", nev: "Csirke", ar: 12, ehes: 45, kedv: 6 },
+        { id: "szusi", ikon: "🍣", nev: "Szusi", ar: 16, ehes: 55, kedv: 14 },
+        { id: "steak", ikon: "🥩", nev: "Steak", ar: 22, ehes: 80, kedv: 15 },
+        { id: "fagyi", ikon: "🍦", nev: "Fagyi", ar: 12, ehes: 25, kedv: 25 },
+        { id: "torta", ikon: "🍰", nev: "Torta", ar: 20, ehes: 40, kedv: 35 },
+        { id: "kave", ikon: "☕", nev: "Kávé", ar: 15, ehes: 5, kedv: 5, energia: 30 }
     ];
+    const vanKaja = (k) => k.ar === 0 || J.kaja[k.id] > 0;
     const RUHAK = {
         sapka: [["masni", "Masni", 50, 1], ["virag", "Virág", 60, 1], ["sapka", "Bojtos sapka", 80, 2], ["party", "Partisapka", 90, 2], ["szakacs", "Szakácssapka", 110, 3], ["kalaz", "Szalmakalap", 130, 4], ["boszi", "Boszisapka", 160, 5], ["korona", "Korona", 300, 7], ["mikulas", "Mikulássapka", 0, 1]],
         szem: [["kerek", "Kerek szemüveg", 60, 1], ["napszemuveg", "Napszemüveg", 100, 3], ["szivszem", "Szívszemüveg", 140, 4]],
@@ -70,7 +73,7 @@
     const alap = () => ({
         ehes: 70, tiszta: 80, kedv: 65, energia: 85, ido: Date.now(), alszik: false,
         erme: BE.kezdoErme, szint: 1, xp: 0,
-        kaja: { hal: 3, tej: 2, eper: 1 },
+        kaja: { szusi: 1 },
         van: [], bunda: BUNDAK[0][0], tapeta: TAPETAK[0][0], sapka: null, szem: null, nyak: null,
         ajandekNap: null, ajandekDb: 0, feladat: null, rekord: {}, latta: false
     });
@@ -287,9 +290,9 @@
             <button type="button" data-tesz="ajandek"><span>🎁</span>Ajándék</button><button type="button" data-tesz="feladat"><span>📋</span>Feladatok</button>
             <button type="button" data-tesz="ruha"><span>🎀</span>Öltözködés</button><button type="button" data-tesz="bolt"><span>🛍️</span>Bolt</button></div>`,
         konyha: () => {
-            const van = KAJAK.filter((k) => J.kaja[k.id] > 0);
-            return `<div class="jt-kajak"><button type="button" class="jt-bolt" data-tesz="bolt"><span>🛍️</span>Bolt</button>${van.map((k) => `<button type="button" data-kaja="${k.id}" aria-label="${k.nev}, ${J.kaja[k.id]} db"><span>${k.ikon}</span><b>${J.kaja[k.id]}</b></button>`).join("")}</div>
-                <p class="jt-tipp">${van.length ? "Húzd a kaját a cicához, vagy koppints rá" : "Üres a kamra! Vegyél valamit a boltban"}</p>`;
+            const van = KAJAK.filter(vanKaja);
+            return `<div class="jt-kajak"><button type="button" class="jt-bolt" data-tesz="bolt"><span>🛍️</span>Bolt</button>${van.map((k) => `<button type="button" data-kaja="${k.id}" aria-label="${k.nev}, ${k.ar ? J.kaja[k.id] + " db" : "ingyen"}"><span>${k.ikon}</span><b>${k.ar ? J.kaja[k.id] : "∞"}</b></button>`).join("")}</div>
+                <p class="jt-tipp">Húzd a kaját a cicához, vagy koppints rá</p>`;
         },
         furdo: () => `<div class="jt-kajak kozepen">${[["szappan", "🧼", "Szappan"], ["zuhany", "🚿", "Zuhany"]].map(([k, i, n]) => `<button type="button" data-szerszam="${k}" class="${szerszam === k ? "kezben" : ""}" aria-pressed="${szerszam === k}" aria-label="${n}"><span>${i}</span></button>`).join("")}</div><p class="jt-tipp">${szerszam === "szappan" ? "Most dörzsöld be a cicát!" : szerszam === "zuhany" ? "Most húzd végig a vizet a cicán!" : "Válaszd a szappant, aztán a zuhanyt"}</p>`,
         jatszo: () => `<div class="jt-jatekok">${Mini.lista.map((m) => `<button type="button" data-mini="${m.id}" style="--sz:${m.szin}"><span>${m.ikon}</span><b>${m.nev}</b><small>${J.rekord[m.id] ? "Rekord: " + J.rekord[m.id] : "Új!"}</small></button>`).join("")}</div>`,
@@ -409,9 +412,9 @@
 
     function etet(id) {
         const k = KAJAK.find((x) => x.id === id);
-        if (!k || !(J.kaja[id] > 0)) return;
+        if (!k || !vanKaja(k)) return;
         if (J.ehes > 95 && !k.energia) { arcot(null); mond(SZ.tele); ugrik(); return; }
-        J.kaja[id]--;
+        if (k.ar) J.kaja[id]--;
         J.ehes = szorit(J.ehes + k.ehes); J.kedv = szorit(J.kedv + k.kedv); J.energia = szorit(J.energia + (k.energia || 0));
         J.tiszta = szorit(J.tiszta - 2);
         arcot("eszik"); setTimeout(() => { arcot("boldog", 1600); ugrik(); }, 380);
@@ -547,7 +550,7 @@
         boltFul = ful;
         let aruk;
         if (ful === "kaja") {
-            aruk = KAJAK.map((k) => `<button type="button" data-vesz="${k.id}" class="${J.erme < k.ar ? "draga" : ""}"><span class="jt-arukep">${k.ikon}</span><b>${k.nev}</b><em>🪙 ${k.ar}</em>${J.kaja[k.id] ? `<i>${J.kaja[k.id]}</i>` : ""}</button>`);
+            aruk = KAJAK.filter((k) => k.ar).map((k) => `<button type="button" data-vesz="${k.id}" class="${J.erme < k.ar ? "draga" : ""}"><span class="jt-arukep">${k.ikon}</span><b>${k.nev}</b><small>${k.energia ? `⚡ +${k.energia}` : `🍗 +${k.ehes}`}</small><em>🪙 ${k.ar}</em>${J.kaja[k.id] ? `<i>${J.kaja[k.id]}</i>` : ""}</button>`);
         } else {
             const lista = ful === "bunda" ? BUNDAK : ful === "tapeta" ? TAPETAK : RUHAK[ful];
             aruk = lista.filter((x) => x[0] !== "mikulas" || J.van.includes("mikulas")).map(([id, nev, ar, szint]) => {
