@@ -33,6 +33,7 @@ Egy kis kék cica a telefon kezdőképernyőjén, aki szeretetre vágyik.
 
 - Az eredeti 11 kép 6x nagyobb felbontású lett, éles körvonallal és átlátszó háttérrel (`forras/kep_elesito.py`).
 - 9 új kép készült ugyanebben a stílusban (`forras/uj_cicak_rajzolo.py`): halat eszik, gombolyaggal játszik, párnán alszik, reggel integet, cetlit hoz, partizik, ajándékot ad (decemberben), könnyes, puszit küld.
+- A cicagondozó szobái Blenderrel renderelt 3D-s képek, nappali és éjszakai fényben, decemberben karácsonyfával (`forras/szoba_renderelo.py`).
 
 Az utazások térképe a [Natural Earth](https://www.naturalearthdata.com/) közkincs adataiból készült (`forras/terkep_keszito.py`).
 

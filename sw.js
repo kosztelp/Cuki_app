@@ -8,7 +8,12 @@ const FAJLOK = [
     "boldog_sziv_olel.png", "boldog_sziv_tart.png", "boldog_virag.png", "boldog_virag_par.png",
     "szomoru_shy1.png", "szomoru_shy2.png", "szomoru_takaro.png", "szomoru_konnyes.png",
     "alvo_parna.png", "boldog_gombolyag.png", "boldog_hal.png", "boldog_level.png", "boldog_puszi_kuld.png",
-    "karacsony_ajandek.png", "reggel_integet.png", "unnep_parti.png"
+    "karacsony_ajandek.png", "reggel_integet.png", "unnep_parti.png",
+    "szoba_furdo_ejjel.webp", "szoba_furdo_nappal.webp", "szoba_halo_ejjel.webp",
+    "szoba_halo_nappal.webp", "szoba_jatszo_ejjel.webp", "szoba_jatszo_nappal.webp",
+    "szoba_konyha_ejjel.webp", "szoba_konyha_nappal.webp", "szoba_nappali_ejjel.webp",
+    "szoba_nappali_fa_ejjel.webp", "szoba_nappali_fa_maszk.webp", "szoba_nappali_fa_nappal.webp",
+    "szoba_nappali_maszk.webp", "szoba_nappali_nappal.webp"
 ];
 
 self.addEventListener("install", (e) => {
