@@ -260,6 +260,9 @@ body.karacsony .sapka.van { display: block; }
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
 }
+.beallitas-sorok { display: grid; gap: 8px; margin-top: 12px; }
+.beallitas-sor { display: flex; justify-content: space-between; align-items: center; border: 0; border-radius: 14px; background: #eef4fb; padding: 13px 16px; font-size: 16px; font-weight: 700; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.beallitas-sor b { color: #c2416b; }
 .pont-elvalaszto { color: var(--halvany); opacity: .6; }
 
 /* ---------- Effektek ---------- */

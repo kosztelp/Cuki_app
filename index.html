@@ -56,8 +56,6 @@
 
         <div class="status-text" id="statusText">Betöltés...</div>
 
-        <button class="utazas-csik" id="utazasGomb" type="button">🗺️ Utazásaink</button>
-
         <div class="button-row">
             <button class="btn sleep-button" id="sadBtn" type="button" aria-label="Alvás">😴</button>
             <button class="btn hal-button" id="halBtn" type="button" aria-label="Etetés">🐟</button>
@@ -66,11 +64,9 @@
         </div>
 
         <div class="also-sor">
-            <button class="szoveg-gomb" id="matricaGomb" type="button">🖼️ Matricáim</button>
+            <button class="szoveg-gomb" id="utazasGomb" type="button">🗺️ Utazásaink</button>
             <span class="pont-elvalaszto">·</span>
-            <button class="szoveg-gomb" id="hangGomb" type="button">🔊 Hang</button>
-            <span class="pont-elvalaszto">·</span>
-            <button class="szoveg-gomb" id="beallitasGomb" type="button">⚙️</button>
+            <button class="szoveg-gomb" id="beallitasGomb" type="button">⚙️ Beállítások</button>
         </div>
     </main>
 
@@ -122,6 +118,10 @@
         <div class="lap">
             <button class="bezar" data-bezar type="button" aria-label="Bezárás">✕</button>
             <h2>⚙️ Beállítások</h2>
+            <div class="beallitas-sorok">
+                <button class="beallitas-sor" id="hangGomb" type="button" aria-pressed="true"></button>
+                <button class="beallitas-sor" id="matricaGomb" type="button"><span>🖼️ Matricáim</span><b>›</b></button>
+            </div>
             <label class="mezo">
                 <span>💞 Mióta vagytok együtt?</span>
                 <input type="date" id="datumInput">
@@ -148,7 +148,8 @@
                 <p class="halvany" id="utHol"></p>
                 <button class="ut-link" id="utTerkepen" type="button">Kijelölöm a térképen</button>
             </div>
-            <div class="ut-jelek" id="utJelek"></div>
+            <label class="mezo"><span>Emoji (bármelyik jó)</span><input type="text" id="utJel" class="ut-jelmezo" autocomplete="off" autocorrect="off" spellcheck="false"></label>
+            <div class="ut-jelek" id="utJelek" aria-label="Gyors választás"></div>
             <label class="mezo"><span>Mikor? (nem kötelező)</span><input type="date" id="utDatum"></label>
             <label class="mezo"><span>Jegyzet (nem kötelező)</span><input type="text" id="utJegyzet" maxlength="80" placeholder="Mi volt a legjobb?"></label>
             <div class="lap-gombok"><button class="nagy-gomb" id="utMentes" type="button">Mentés</button><button class="nagy-gomb masodlagos" id="utTorles" type="button">Törlés</button></div>

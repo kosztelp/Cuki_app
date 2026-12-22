@@ -7,11 +7,18 @@
     'use strict';
 
     const FO = window.KekCica, T = window.TERKEP, Cica = window.RajzoltCica;
-    const gyoker = document.getElementById("utazasNezet"), csik = document.getElementById("utazasGomb");
+    const gyoker = document.getElementById("utazasNezet"), nyito = document.getElementById("utazasGomb");
     if (!FO || !T || !gyoker) return;
 
     const ALAP = (window.BEALLITASOK || {}).utazasok || [];
-    const JELEK = ["❤️", "⛷️", "☀️", "🏝️", "🏛️", "🏰", "🌊", "🐉", "🥾", "🚗", "🍝", "🎉"];
+    const JELEK = ["❤️", "🏖️", "🏛️", "⛷️", "🏙️", "🎉"];     // csak gyors választék, a mezőbe bármilyen emoji írható
+    // Az utoljára beírt emoji (összetett is: zászló, bőrszín, család). Ha nincs benne emoji: null
+    function emojiBol(szoveg) {
+        const emoji = (g) => /\p{Extended_Pictographic}|\p{Regional_Indicator}{2}|[0-9#*]\uFE0F?\u20E3/u.test(g);
+        const reszek = window.Intl && Intl.Segmenter ? [...new Intl.Segmenter("hu", { granularity: "grapheme" }).segment(szoveg)].map((x) => x.segment)
+            : szoveg.match(/\p{Regional_Indicator}{2}|[0-9#*]\uFE0F?\u20E3|\p{Extended_Pictographic}(?:\uFE0F|\p{Emoji_Modifier}|[\u{E0020}-\u{E007F}]|\u200D\p{Extended_Pictographic})*/gu) || [];
+        return reszek.filter(emoji).pop() || null;
+    }
     const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
     const zaszlo = (iso) => /^[A-Z]{2}$/.test(iso || "") ? String.fromCodePoint(...[...iso].map((c) => 127397 + c.charCodeAt(0))) : "📍";
     const orszagNev = (iso) => T.nevek[iso] || "";
@@ -36,10 +43,6 @@
         if (!d) return "";
         const [e, h, n] = d.split("-").map(Number);
         return new Date(e, h - 1, n).toLocaleDateString("hu-HU", { year: "numeric", month: "long", day: "numeric" });
-    }
-    function csikFrissit() {
-        const o = osszegzes();
-        csik.innerHTML = `<span>🗺️</span><b>Utazásaink</b><small>${o.hely} hely, ${o.orszag} ország</small><i>›</i>`;
     }
 
     // ======================= TÉRKÉP =======================
@@ -156,7 +159,7 @@
         tuk.innerHTML = hh.map((h, i) => `<button type="button" data-i="${i}" aria-label="${i + 1}. ${esc(h.hely)}">${i + 1}</button>`).join("");
         lista.innerHTML = hh.map((h, i) => `<li data-i="${i}"><button type="button" class="ut-kartya" data-i="${i}"><span class="ut-szam">${i + 1}</span><span class="ut-jel">${esc(h.jel || "❤️")}</span><b>${esc(h.hely)}</b><small>${zaszlo(h.orszag)} ${esc(orszagNev(h.orszag))}</small>${h.datum ? `<small>${datumSzoveg(h.datum)}</small>` : ""}${h.jegyzet ? `<em>${esc(h.jegyzet)}</em>` : ""}</button><button type="button" class="ut-toll" data-szerk="${i}" aria-label="${esc(h.hely)} szerkesztése">✏️</button></li>`).join("") +
             `<li><button type="button" class="ut-kartya ut-uj" data-uj><span class="ut-jel">➕</span><b>Új hely</b><small>Hol jártatok még?</small></button></li>`;
-        szinezes(); jelol(); csikFrissit(); rajzol();
+        szinezes(); jelol(); rajzol();
     }
     function jelol(gorget) {
         gyoker.querySelectorAll("[data-i]").forEach((e) => e.classList.toggle("aktiv", Number(e.dataset.i) === aktiv));
@@ -255,7 +258,7 @@
         U("utUzenet").textContent = ""; U("utVarosok").innerHTML = "";
         jelRajz(); holRajz(); lap.hidden = false;
     }
-    function jelRajz() { U("utJelek").querySelectorAll("button").forEach((b) => b.classList.toggle("aktiv", b.dataset.jel === urlap.jel)); }
+    function jelRajz() { U("utJelek").querySelectorAll("button").forEach((b) => b.classList.toggle("aktiv", b.dataset.jel === urlap.jel)); U("utJel").value = urlap.jel; }
     function holRajz() { U("utHol").textContent = urlap.lat != null ? `📍 ${orszagNev(urlap.orszag) || "Helye megvan a térképen"}` : "Válassz a találatok közül, vagy jelöld ki a térképen."; }
 
     U("utHely").addEventListener("input", () => {
@@ -273,6 +276,15 @@
         U("utHely").value = hely; U("utUzenet").textContent = U("utVarosok").innerHTML = ""; holRajz();
     });
     U("utJelek").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { urlap.jel = b.dataset.jel; jelRajz(); } });
+    // A mezőben mindig egy emoji marad: az új a régi helyére lép, a betűket nem fogadja el
+    U("utJel").addEventListener("focus", () => setTimeout(() => U("utJel").select(), 0));
+    U("utJel").addEventListener("input", (e) => {
+        if (e.isComposing) return;
+        const uj = emojiBol(U("utJel").value);
+        if (uj) { urlap.jel = uj; U("utUzenet").textContent = ""; jelRajz(); }
+        else if (U("utJel").value) { U("utUzenet").textContent = "Ide egy emojit írj a billentyűzet 😀 gombjával."; jelRajz(); }
+    });
+    U("utJel").addEventListener("blur", jelRajz);
     U("utTerkepen").addEventListener("click", () => { kijelol = true; lap.hidden = true; q(".ut-sugo").hidden = false; });
     function kijeloles(e) {
         const r = terkep.getBoundingClientRect();
@@ -336,12 +348,11 @@
         aktiv = null; cicaT = { i: Math.max(0, hh.length - 1), u: 1 }; cicaOltozik(hh[hh.length - 1]);
         listaRajz(); meret(); nezet = illeszt(hh); rajzol(); lista.scrollLeft = 0;
     }
-    function bezar() { allj(); kijelol = null; q(".ut-sugo").hidden = true; gyoker.hidden = true; document.body.classList.remove("terkepen"); csik.focus(); }
-    csik.addEventListener("click", () => { FO.Hang.pattan(); nyit(); });
+    function bezar() { allj(); kijelol = null; q(".ut-sugo").hidden = true; gyoker.hidden = true; document.body.classList.remove("terkepen"); nyito.focus(); }
+    nyito.addEventListener("click", () => { FO.Hang.pattan(); nyit(); });
     document.addEventListener("keydown", (e) => {
         if (e.key !== "Escape" || gyoker.hidden) return;
         if (kijelol) kijelolVege(); else if (!lap.hidden) lap.hidden = true; else bezar();
     });
-    csikFrissit();
     if (new URLSearchParams(location.search).get("utazas") === "1") nyit();   // teszteléshez
 })();

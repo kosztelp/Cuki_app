@@ -895,7 +895,10 @@
     });
 
     // Hang be/ki
-    function hangGombFrissit() { $("hangGomb").textContent = A.hang ? "🔊 Hang" : "🔇 Néma"; }
+    function hangGombFrissit() {
+        $("hangGomb").innerHTML = A.hang ? "<span>🔊 Hang</span><b>Be</b>" : "<span>🔇 Hang</span><b>Ki</b>";
+        $("hangGomb").setAttribute("aria-pressed", A.hang);
+    }
     $("hangGomb").addEventListener("click", () => {
         A.hang = !A.hang;
         if (!A.hang) Hang.dorombolasVege();
@@ -1121,6 +1124,7 @@
         await Matricak.betolt();
         matricaRacsRajzol();
         matricaUzenet("");
+        lapZar("beallitasLap");
         lapNyit("matricaLap");
     });
 
