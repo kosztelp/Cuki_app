@@ -84,21 +84,12 @@
     const ment = () => { try { localStorage.setItem(KULCS, JSON.stringify(J)); } catch (e) { /* tele / tiltva */ } };
 
     // Az eltelt idő szerint fogynak a csíkok (akkor is, ha be volt zárva az app)
+    // Ha lefektették, addig alszik, amíg fel nem keltik: közben töltődik, és feltöltve is marad.
     function idoTelik() {
-        const t = Date.now();
-        let h = Math.max(0, t - J.ido) / ORA;
+        const t = Date.now(), h = Math.max(0, t - J.ido) / ORA;
         J.ido = t;
-        let ebredt = false;
-        if (J.alszik) {
-            const kell = (100 - J.energia) / BE.alvasTolt;
-            const aludt = Math.min(h, kell);
-            J.energia = szorit(J.energia + aludt * BE.alvasTolt);
-            ["ehes", "tiszta", "kedv"].forEach((k) => { J[k] = szorit(J[k] - aludt * BE[k] * .5); });
-            h -= aludt;
-            if (J.energia >= 99.9) { J.energia = 100; J.alszik = false; ebredt = true; }
-        }
-        if (!J.alszik) ["ehes", "tiszta", "kedv", "energia"].forEach((k) => { J[k] = szorit(J[k] - h * BE[k]); });
-        return ebredt;
+        ["ehes", "tiszta", "kedv"].forEach((k) => { J[k] = szorit(J[k] - h * BE[k] * (J.alszik ? .5 : 1)); });
+        J.energia = szorit(J.energia + h * (J.alszik ? BE.alvasTolt : -BE.energia));
     }
 
     function napiFeladat() {
@@ -299,8 +290,9 @@
         halo: () => `<button type="button" class="jt-lampa" data-tesz="lampa">${J.alszik ? "💡 Ébresztő!" : "🌙 Lámpaoltás"}</button><p class="jt-tipp">${J.alszik ? alvasIdo() : "Alvás közben visszatölt az energiája"}</p>`
     };
     function alvasIdo() {
+        if (J.energia >= 99.9) return "Teljesen kipihent! Addig alszik, amíg fel nem ébreszted.";
         const p = Math.max(1, Math.ceil((100 - J.energia) / BE.alvasTolt * 60));
-        return `Kb. ${p} perc múlva lesz teljesen kipihent. Közben bezárhatod az appot.`;
+        return `Kb. ${p} perc múlva lesz kipihent, és addig alszik, amíg fel nem ébreszted.`;
     }
     function talcaFrissit() { talca.innerHTML = TALCA[szoba](); jelzesek(); }
 
@@ -482,10 +474,9 @@
     q("[data-hang]").addEventListener("click", () => { document.getElementById("hangGomb").click(); fejlec(); });
 
     function lampa() {
-        if (J.alszik) { J.alszik = false; mond(SZ.ebred); FO.Hang.miau(); ugrik(); }
+        if (J.alszik) { J.alszik = false; FO.felkelt(); mond(SZ.ebred); FO.Hang.miau(); ugrik(); }
         else {
-            if (J.energia > 95) { mond("Még egyáltalán nem vagyok álmos! ⚡"); return; }
-            J.alszik = true; mond(SZ.jo); halad("alvas"); dallam([523, 440, 349], .22);
+            J.alszik = true; FO.lefektet(); mond(SZ.jo); halad("alvas"); dallam([523, 440, 349], .22);
         }
         ment(); szobaba("halo"); frissit();
     }
@@ -640,22 +631,21 @@
     let ora = 0, hatterNapszak = FO.napszak();
     function utem() {
         if (document.hidden || gyoker.hidden) return;
-        const aludt = J.alszik, ebredt = idoTelik();
-        if (aludt && ebredt) { mond(SZ.ebred); szobaba("halo"); }
-        else if (J.alszik && szoba === "halo") { const t = talca.querySelector(".jt-tipp"); if (t) t.textContent = alvasIdo(); szall("💤"); }
+        idoTelik();
+        if (J.alszik && szoba === "halo") { const t = talca.querySelector(".jt-tipp"); if (t) t.textContent = alvasIdo(); szall("💤"); }
         if (hatterNapszak !== FO.napszak()) { hatterNapszak = FO.napszak(); hatter(); }
         frissit(); ment();
     }
     function nyit() {
         const elteltOra = J.latta ? (Date.now() - J.ido) / ORA : 0;
-        const ebredt = idoTelik();
+        idoTelik();
         if (FO.karacsonyVan() && !J.van.includes("mikulas")) { J.van.push("mikulas"); if (!J.sapka) J.sapka = "mikulas"; }
         gyoker.hidden = false;
         document.body.classList.add("jatekban");
         elozoRajz = "";
         szobaba(J.alszik ? "halo" : "nappali"); frissit();
         clearInterval(ora); ora = setInterval(utem, 5000);
-        if (!J.alszik) mond(ebredt ? SZ.ebred : elteltOra > 12 ? SZ.hianyzott : Math.min(J.ehes, J.tiszta, J.kedv, J.energia) < 30 ? hogyVagy() : SZ.szia);
+        if (!J.alszik) mond(elteltOra > 12 ? SZ.hianyzott : Math.min(J.ehes, J.tiszta, J.kedv, J.energia) < 30 ? hogyVagy() : SZ.szia);
         J.latta = true; ment();
     }
     function bezar() {
@@ -675,6 +665,12 @@
     document.addEventListener("keydown", (e) => {
         if (e.key !== "Escape" || gyoker.hidden) return;
         if (!miniEl.hidden) miniCsuk(); else if (!panel.hidden) panelCsuk(); else bezar();
+    });
+
+    // A főoldali cica ugyanez a cica: ha ott lefektetik vagy felkeltik, itt is úgy lesz
+    document.addEventListener("cica-alvas", (e) => {
+        if (J.alszik === e.detail) return;
+        idoTelik(); J.alszik = e.detail; ment();
     });
 
     // Teszteléshez: ?jatek=1 egyből megnyitja, ?teszt=1 mellett az állapot is elérhető
