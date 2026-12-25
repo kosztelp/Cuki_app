@@ -381,7 +381,7 @@
     }
 
     // ======================= HANGULAT =======================
-    const ALTATAS_HOSSZ = 8 * ORA;
+    const ALTATAS_HOSSZ = Infinity;      // ha lefektették, addig alszik, amíg fel nem keltik
     const EBREN_ORA = (B.alvas && B.alvas.ebrenOra) || 10;           // ennyi óra ébrenlét után elalszik magától
     const MAGATOL_ALVAS_ORA = (B.alvas && B.alvas.alvasOra) || 1;    // és ennyi ideig alszik
     function altatvaVan() {
@@ -419,6 +419,18 @@
         A.altatvaHossz = 0;
         A.utolsoEbredes = mikor || most();
         ment();
+    }
+    // Lefektetés / felkeltés kézzel; a játékbeli cicának is szól
+    function lefektet() {
+        A.boldog = false;
+        A.altatva = most();
+        A.altatvaHossz = 0;                // nincs lejárata
+        ment();
+        document.dispatchEvent(new CustomEvent("cica-alvas", { detail: true }));
+    }
+    function felkelt() {
+        felebred();
+        document.dispatchEvent(new CustomEvent("cica-alvas", { detail: false }));
     }
     function alszik() {
         return !A.boldog && (napszak() === "ejjel" || altatvaVan());
@@ -491,7 +503,7 @@
 
     function boldograValt(szoveg, kep) {
         if (alszik() || A.altatva) {
-            felebred();
+            felkelt();
             if (!szoveg) szoveg = randomElem(SZ.eepyVoltam);
         }
         A.boldog = true;
@@ -812,9 +824,7 @@
     // Alvás gomb: a cica elalszik (eepy), simogatással lehet felébreszteni
     $("sadBtn").addEventListener("click", () => {
         ugrasAnimacio();
-        A.boldog = false;
-        A.altatva = most();
-        A.altatvaHossz = ALTATAS_HOSSZ;
+        lefektet();
         szomoruraValt(randomElem(SZ.eepy), randomElem(alvoKepek));
     });
 
@@ -1046,6 +1056,7 @@
             ment();
             setTimeout(() => {
                 konfetti(nagy ? 120 : 50);
+                if (altatvaVan()) { mond(szoveg); return; }      // lefektették: ünnepkor sem ébred fel magától
                 boldograValt(szoveg, K.unnep);
                 Hang.miau();
             }, 500);
@@ -1287,6 +1298,8 @@
     window.KekCica = {
         Hang, konfetti, rezges, nevvel, napszak, karacsonyVan, egyuttNapok, datumKulcs, hangGombFrissit,
         hangVan: () => A.hang,
+        lefektet: () => { lefektet(); szomoruraValt(randomElem(SZ.eepy), randomElem(alvoKepek)); },
+        felkelt: () => { felkelt(); szomoruraValt(randomElem(SZ.eepyVoltam)); },
         etetett: () => igenyTeljesul("utolsoEtetes"),
         jatszott: () => igenyTeljesul("utolsoJatek"),
         szeretett: szeretetSzivTolt
